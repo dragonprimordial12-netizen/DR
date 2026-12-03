@@ -444,16 +444,18 @@
     font-family: 'IM Fell English', serif;
     font-style: italic;
     font-size: 0.88rem;
-    color: #e3b8ff;
+    color: #f3ddff;
     text-align: center;
     line-height: 1.7;
-    max-width: 360px;
+    max-width: 340px;
     margin-bottom: 2.2rem;
-    padding: 0.55rem 1.2rem;
-    border: 1px solid rgba(255,16,80,0.6);
-    border-radius: 14px;
-    background: rgba(20,8,24,0.32);
-    animation: fadeDown 1s ease both 0.2s, testersGlow 2.4s ease-in-out infinite;
+    -webkit-text-stroke: 0.8px rgba(255,16,80,0.9);
+    paint-order: stroke fill;
+    animation: fadeDown 1s ease both 0.2s, bioStrokeGlow 2.4s ease-in-out infinite;
+  }
+  @keyframes bioStrokeGlow {
+    0%,100% { -webkit-text-stroke-color: rgba(255,16,80,0.9); filter: drop-shadow(0 0 6px rgba(255,16,80,0.45)); }
+    50%      { -webkit-text-stroke-color: rgba(180,0,255,0.95); filter: drop-shadow(0 0 9px rgba(180,0,255,0.5)); }
   }
 
   /* ── DIVIDER RUNE ── */
