@@ -1844,7 +1844,7 @@
 
 /* ═══════════════════════════════════════════════════════
    ✦ SANTUARIO DE INVOCACIÓN — experiencia web original
-   No altera el juego ni recoge datos del visitante.
+   No altera el juego. La colección se guarda solo en el navegador del visitante.
    ═══════════════════════════════════════════════════════ */
 .genesis-santuario {
   --ritual-rgb:255,170,70;
@@ -1902,6 +1902,27 @@
 .genesis-santuario__btn:disabled {opacity:.55;cursor:progress;}
 .genesis-santuario__btn--secundario {background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.25);}
 .genesis-santuario__btn[hidden] {display:none!important;}
+.genesis-coleccion {margin:.2rem auto .8rem;max-width:340px;padding-top:.75rem;border-top:1px solid rgba(var(--ritual-rgb),.22);}
+.genesis-coleccion__cabecera {display:flex;justify-content:space-between;gap:.6rem;color:#d6bea6;font:700 .6rem/1.5 'Cinzel',serif;letter-spacing:.1em;text-transform:uppercase;}
+.genesis-coleccion__cabecera strong {color:#ffd700;}
+.genesis-coleccion__barra {height:5px;margin:.4rem 0 .65rem;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;}
+.genesis-coleccion__barra span {display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4500,#ff8c00,#ffd700);transition:width .6s ease;}
+.genesis-coleccion__runas {display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;}
+.genesis-coleccion__runa {aspect-ratio:1;min-width:0;padding:0;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.16);border-radius:9px;
+  background:rgba(0,0,0,.3);color:#7d6c62;font:700 1rem/1 'Cinzel',serif;}
+.genesis-coleccion__runa.is-hallada {cursor:pointer;border:1px solid rgba(var(--runa-rgb),.75);color:#fff;font-size:1.35rem;
+  background:radial-gradient(circle,rgba(var(--runa-rgb),.34),rgba(0,0,0,.3) 75%);transition:transform .2s,box-shadow .2s;}
+.genesis-coleccion__runa.is-hallada:hover {transform:translateY(-2px);box-shadow:0 0 14px rgba(var(--runa-rgb),.5);}
+.genesis-coleccion__runa:focus-visible,.genesis-coleccion__reiniciar:focus-visible {outline:2px solid #fff0b7;outline-offset:2px;}
+.genesis-coleccion__runa.is-nueva {animation:genesisRunaNueva .8s ease both;}
+@keyframes genesisRunaNueva {0%{transform:scale(.3) rotate(-25deg);opacity:0}60%{transform:scale(1.2)}100%{transform:none;opacity:1}}
+.genesis-coleccion__sello {margin-top:.8rem;padding:.75rem .6rem;border:1px solid rgba(255,215,0,.65);border-radius:10px;
+  background:linear-gradient(135deg,rgba(255,69,0,.2),rgba(255,215,0,.16));box-shadow:0 0 22px rgba(255,170,0,.22);}
+.genesis-coleccion__sello[hidden] {display:none;}
+.genesis-coleccion__sello strong {display:block;color:#ffe08a;font:900 .9rem/1.4 'Cinzel Decorative',serif;}
+.genesis-coleccion__sello p {margin:.2rem 0 .35rem;color:#e2cbb0;font:italic .74rem/1.5 'IM Fell English',serif;}
+.genesis-coleccion__reiniciar {cursor:pointer;padding:.35rem .5rem;border:0;background:none;color:#c8b39b;font:700 .6rem/1.4 'Cinzel',serif;text-decoration:underline;}
+.genesis-santuario.is-completo {border-color:rgba(255,215,0,.8);box-shadow:0 0 38px rgba(255,190,40,.25),inset 0 0 18px rgba(255,215,0,.08);}
 .genesis-santuario__disclaimer {display:block;color:#9e8b7d;font:italic .62rem/1.45 'IM Fell English',serif;}
 .genesis-summoned {animation:genesisSummonedFocus 1.6s ease-out 1;}
 @keyframes genesisRitualSpin {to {transform:rotate(360deg);}}
@@ -1912,7 +1933,8 @@
 @media(max-width:370px){.genesis-santuario{padding:1.05rem .65rem}.genesis-santuario__actions{flex-direction:column}.genesis-santuario__btn{width:100%;}}
 @media(prefers-reduced-motion:reduce){
   .genesis-santuario__halo,.genesis-santuario__orb,.genesis-santuario.is-invocando .genesis-santuario__orb,
-  .genesis-santuario.is-invocando .genesis-santuario__spark,.genesis-summoned{animation:none!important;}
+  .genesis-santuario.is-invocando .genesis-santuario__spark,.genesis-summoned,.genesis-coleccion__runa.is-nueva{animation:none!important;}
+  .genesis-coleccion__barra span{transition:none;}
 }
 
 /* ═══════════════════════════════════════════════════
@@ -2154,7 +2176,7 @@
       <span class="stat-label">Monstruos</span>
     </div>
     <div class="stat">
-      <span class="stat-num">5</span>
+      <span class="stat-num">12</span>
       <span class="stat-label">Bestias Génesis</span>
     </div>
   </div>
@@ -2293,7 +2315,7 @@
     </div>
     <ul class="version-card__lista">
       <li>🖼️ <a href="#galeria-bestias">Galería renovada</a>: las doce bestias, con capturas nuevas.</li>
-      <li>ᛟ <a href="#genesis-santuario">Santuario ampliado</a>: ahora responden doce espíritus.</li>
+      <li>ᛟ <a href="#genesis-santuario">Santuario ampliado</a>: ahora responden doce espíritus, y podés coleccionarlos.</li>
       <li>🎮 <a href="#cat-juegos">Descargá la 14.0.0</a> en la tienda que prefieras.</li>
     </ul>
   </section>
@@ -2560,7 +2582,18 @@
           <button class="genesis-santuario__btn" type="button" id="genesis-santuario-invocar">✦ Invocar bestia</button>
           <button class="genesis-santuario__btn genesis-santuario__btn--secundario" type="button" id="genesis-santuario-ver" hidden>↗ Ver su registro</button>
         </div>
-        <small class="genesis-santuario__disclaimer">Experiencia interactiva de esta web. No desbloquea criaturas ni modifica tu partida.</small>
+        <!-- 🗝️ COLECCIÓN: las runas las crea el script a partir de la lista "spirits" -->
+        <div class="genesis-coleccion">
+          <div class="genesis-coleccion__cabecera"><span>Tu colección</span><strong id="genesis-coleccion-cuenta">0/12</strong></div>
+          <div class="genesis-coleccion__barra" aria-hidden="true"><span id="genesis-coleccion-progreso"></span></div>
+          <div class="genesis-coleccion__runas" id="genesis-coleccion-runas" role="group" aria-label="Espíritus descubiertos"></div>
+          <div class="genesis-coleccion__sello" id="genesis-coleccion-sello" hidden>
+            <strong>👑 Alfa de los Doce</strong>
+            <p>Los doce espíritus respondieron a tu llamado. El altar arde en oro por ti.</p>
+            <button class="genesis-coleccion__reiniciar" type="button" id="genesis-coleccion-reiniciar">Empezar otra colección</button>
+          </div>
+        </div>
+        <small class="genesis-santuario__disclaimer">Tu colección se guarda solo en este navegador. Experiencia interactiva de esta web. No desbloquea criaturas ni modifica tu partida.</small>
       </section>
 
       <!-- 🖼️ ARCHIVO VISUAL: carrusel con las capturas del repositorio -->
@@ -3478,8 +3511,82 @@ if (genesisCinema) {
   ];
   let previous = -1;
   let chosen = null;
+
+  /* 🗝️ COLECCIÓN — se guarda el id de cada bestia (lo que va entre comillas en su "target") */
+  const COLECCION_KEY = 'dp_santuario_coleccion';
+  const PRIORIDAD_NUEVAS = 0.65; // probabilidad de que salga una sin descubrir; subila para completar antes
+  const idDe     = s => s.target.match(/"(.+)"/)[1];
+  const cuenta   = document.getElementById('genesis-coleccion-cuenta');
+  const progreso = document.getElementById('genesis-coleccion-progreso');
+  const runas    = document.getElementById('genesis-coleccion-runas');
+  const sello    = document.getElementById('genesis-coleccion-sello');
+  const halladas = new Set();
+  try {
+    const guardadas = JSON.parse(localStorage.getItem(COLECCION_KEY));
+    if (Array.isArray(guardadas)) spirits.map(idDe).filter(id => guardadas.includes(id)).forEach(id => halladas.add(id));
+  } catch (e) { /* sin almacenamiento o dato dañado: empieza de cero */ }
+  function guardarColeccion() {
+    try { localStorage.setItem(COLECCION_KEY, JSON.stringify([...halladas])); } catch (e) { /* solo dura esta visita */ }
+  }
+  const botonesRuna = spirits.map(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.setProperty('--runa-rgb', s.rgb);
+    b.addEventListener('click', () => { if (!invokeButton.disabled) mostrarEspiritu(s); });
+    runas.appendChild(b);
+    return b;
+  });
+  function pintarColeccion(idNueva) {
+    spirits.forEach((s, i) => {
+      const b = botonesRuna[i], hallada = halladas.has(idDe(s));
+      b.className = 'genesis-coleccion__runa' + (hallada ? ' is-hallada' : '') + (idDe(s) === idNueva ? ' is-nueva' : '');
+      b.disabled = !hallada;
+      b.textContent = hallada ? s.symbol : '?';
+      b.title = hallada ? s.name : 'Sin descubrir';
+      b.setAttribute('aria-label', hallada ? 'Ver a ' + s.name : 'Espíritu sin descubrir');
+    });
+    const completa = halladas.size === spirits.length;
+    cuenta.textContent = halladas.size + '/' + spirits.length;
+    progreso.style.width = (halladas.size / spirits.length * 100) + '%';
+    sello.hidden = !completa;
+    altar.classList.toggle('is-completo', completa);
+  }
+  function mostrarEspiritu(s) {
+    chosen = s;
+    altar.style.setProperty('--ritual-rgb', s.rgb);
+    symbol.textContent = s.symbol;
+    name.textContent = s.name;
+    affinity.textContent = s.affinity;
+    description.textContent = s.description;
+    altar.classList.add('is-revelado');
+    viewButton.hidden = false;
+  }
+  document.getElementById('genesis-coleccion-reiniciar').addEventListener('click', () => {
+    if (invokeButton.disabled) return; // hay una invocación en curso
+    halladas.clear();
+    guardarColeccion();
+    pintarColeccion();
+    chosen = null;
+    altar.classList.remove('is-revelado');
+    altar.style.removeProperty('--ritual-rgb');
+    symbol.textContent = 'ᛟ';
+    name.textContent = 'El altar aguarda tu llamado';
+    affinity.textContent = `✦ ${spirits.length} ESPÍRITUS POR DESCUBRIR ✦`;
+    description.textContent = 'Pulsa «Invocar bestia» para comenzar el ritual.';
+    invokeButton.textContent = '✦ Invocar bestia';
+    viewButton.hidden = true;
+    invokeButton.focus();
+  });
+  pintarColeccion();
+  if (halladas.size) {
+    const faltan = spirits.length - halladas.size;
+    affinity.textContent = faltan ? `✦ ${faltan} POR DESCUBRIR ✦` : '✦ COLECCIÓN COMPLETA ✦';
+  }
+
   invokeButton.addEventListener('click', () => {
-    const nextCandidates = spirits.map((_,i)=>i).filter(i => i!==previous);
+    const todas = spirits.map((_,i)=>i).filter(i => i!==previous);
+    const nuevas = todas.filter(i => !halladas.has(idDe(spirits[i])));
+    const nextCandidates = nuevas.length && Math.random() < PRIORIDAD_NUEVAS ? nuevas : todas;
     const index = nextCandidates[Math.floor(Math.random()*nextCandidates.length)];
     previous = index;
     chosen = spirits[index];
@@ -3494,15 +3601,20 @@ if (genesisCinema) {
     invokeButton.disabled = true;
     viewButton.hidden = true;
     setTimeout(() => {
-      symbol.textContent = chosen.symbol;
-      name.textContent = chosen.name;
-      affinity.textContent = chosen.affinity;
-      description.textContent = chosen.description;
       altar.classList.remove('is-invocando');
-      altar.classList.add('is-revelado');
+      mostrarEspiritu(chosen);
+      const id = idDe(chosen);
+      if (!halladas.has(id)) {
+        halladas.add(id);
+        guardarColeccion();
+        pintarColeccion(id);
+        if (halladas.size === spirits.length) {
+          mostrarToastEgg('👑 ¡Los doce espíritus son tuyos! Alfa de los Doce');
+          lanzarFuegos();
+        }
+      }
       invokeButton.disabled = false;
       invokeButton.textContent = '✦ Invocar otra bestia';
-      viewButton.hidden = false;
     }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 730);
   });
   viewButton.addEventListener('click', () => {
@@ -4171,6 +4283,10 @@ function celebrarLanzamiento(objetivo) {
   if (!NAVIDAD || localStorage.getItem(clave)) return;
   localStorage.setItem(clave, '1');
   mostrarToastEgg('🎄 ¡La espera terminó! Bestias Génesis se actualiza 🔥');
+  lanzarFuegos();
+}
+/* 🎆 Fuegos artificiales: los usan la cuenta regresiva y la colección del santuario */
+function lanzarFuegos() {
   if (prefersReducedMotion) return;
   const colores = ['#ffd700', '#ff8c00', '#ff4500', '#f4f8ff'];
   for (let i = 0; i < 8; i++) {
