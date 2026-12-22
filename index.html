@@ -1844,7 +1844,7 @@
 
 /* ═══════════════════════════════════════════════════════
    ✦ SANTUARIO DE INVOCACIÓN — experiencia web original
-   No altera el juego ni recoge datos del visitante.
+   No altera el juego. La colección se guarda solo en el navegador del visitante.
    ═══════════════════════════════════════════════════════ */
 .genesis-santuario {
   --ritual-rgb:255,170,70;
@@ -1902,6 +1902,27 @@
 .genesis-santuario__btn:disabled {opacity:.55;cursor:progress;}
 .genesis-santuario__btn--secundario {background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.25);}
 .genesis-santuario__btn[hidden] {display:none!important;}
+.genesis-coleccion {margin:.2rem auto .8rem;max-width:340px;padding-top:.75rem;border-top:1px solid rgba(var(--ritual-rgb),.22);}
+.genesis-coleccion__cabecera {display:flex;justify-content:space-between;gap:.6rem;color:#d6bea6;font:700 .6rem/1.5 'Cinzel',serif;letter-spacing:.1em;text-transform:uppercase;}
+.genesis-coleccion__cabecera strong {color:#ffd700;}
+.genesis-coleccion__barra {height:5px;margin:.4rem 0 .65rem;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;}
+.genesis-coleccion__barra span {display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4500,#ff8c00,#ffd700);transition:width .6s ease;}
+.genesis-coleccion__runas {display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;}
+.genesis-coleccion__runa {aspect-ratio:1;min-width:0;padding:0;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.16);border-radius:9px;
+  background:rgba(0,0,0,.3);color:#7d6c62;font:700 1rem/1 'Cinzel',serif;}
+.genesis-coleccion__runa.is-hallada {cursor:pointer;border:1px solid rgba(var(--runa-rgb),.75);color:#fff;font-size:1.35rem;
+  background:radial-gradient(circle,rgba(var(--runa-rgb),.34),rgba(0,0,0,.3) 75%);transition:transform .2s,box-shadow .2s;}
+.genesis-coleccion__runa.is-hallada:hover {transform:translateY(-2px);box-shadow:0 0 14px rgba(var(--runa-rgb),.5);}
+.genesis-coleccion__runa:focus-visible,.genesis-coleccion__reiniciar:focus-visible {outline:2px solid #fff0b7;outline-offset:2px;}
+.genesis-coleccion__runa.is-nueva {animation:genesisRunaNueva .8s ease both;}
+@keyframes genesisRunaNueva {0%{transform:scale(.3) rotate(-25deg);opacity:0}60%{transform:scale(1.2)}100%{transform:none;opacity:1}}
+.genesis-coleccion__sello {margin-top:.8rem;padding:.75rem .6rem;border:1px solid rgba(255,215,0,.65);border-radius:10px;
+  background:linear-gradient(135deg,rgba(255,69,0,.2),rgba(255,215,0,.16));box-shadow:0 0 22px rgba(255,170,0,.22);}
+.genesis-coleccion__sello[hidden] {display:none;}
+.genesis-coleccion__sello strong {display:block;color:#ffe08a;font:900 .9rem/1.4 'Cinzel Decorative',serif;}
+.genesis-coleccion__sello p {margin:.2rem 0 .35rem;color:#e2cbb0;font:italic .74rem/1.5 'IM Fell English',serif;}
+.genesis-coleccion__reiniciar {cursor:pointer;padding:.35rem .5rem;border:0;background:none;color:#c8b39b;font:700 .6rem/1.4 'Cinzel',serif;text-decoration:underline;}
+.genesis-santuario.is-completo {border-color:rgba(255,215,0,.8);box-shadow:0 0 38px rgba(255,190,40,.25),inset 0 0 18px rgba(255,215,0,.08);}
 .genesis-santuario__disclaimer {display:block;color:#9e8b7d;font:italic .62rem/1.45 'IM Fell English',serif;}
 .genesis-summoned {animation:genesisSummonedFocus 1.6s ease-out 1;}
 @keyframes genesisRitualSpin {to {transform:rotate(360deg);}}
@@ -1912,7 +1933,8 @@
 @media(max-width:370px){.genesis-santuario{padding:1.05rem .65rem}.genesis-santuario__actions{flex-direction:column}.genesis-santuario__btn{width:100%;}}
 @media(prefers-reduced-motion:reduce){
   .genesis-santuario__halo,.genesis-santuario__orb,.genesis-santuario.is-invocando .genesis-santuario__orb,
-  .genesis-santuario.is-invocando .genesis-santuario__spark,.genesis-summoned{animation:none!important;}
+  .genesis-santuario.is-invocando .genesis-santuario__spark,.genesis-summoned,.genesis-coleccion__runa.is-nueva{animation:none!important;}
+  .genesis-coleccion__barra span{transition:none;}
 }
 
 /* ═══════════════════════════════════════════════════
@@ -1965,6 +1987,67 @@
   .genesis-gallery__viewport { scroll-behavior:auto; }
   .genesis-gallery__slide,.genesis-gallery__controls button { transition:none; }
 }
+
+/* ═══════════════════════════════════════════════════
+   🔍 VISOR DE CAPTURAS — amplía la galería (reutiliza la ventana del modo cine)
+   ═══════════════════════════════════════════════════ */
+.genesis-gallery__open { position:absolute;inset:0;z-index:1;width:100%;border:0;border-radius:inherit;background:transparent;cursor:zoom-in; }
+.genesis-gallery__open::after {
+  content:'⛶';position:absolute;top:.45rem;right:.45rem;width:28px;height:28px;display:grid;place-items:center;
+  border:1px solid rgba(255,190,105,.5);border-radius:50%;background:rgba(8,5,14,.72);color:#ffe2b0;font-size:.85rem;
+}
+.genesis-gallery__open:hover::after { background:rgba(255,120,40,.6); }
+.genesis-gallery__open:focus-visible { outline:2px solid #ffe2b0;outline-offset:-3px; }
+.genesis-visor { width:min(1200px,calc(100vw - 24px),calc((100dvh - 190px) * 16 / 9));min-width:min(320px,calc(100vw - 24px));max-width:none; }
+.genesis-visor .genesis-cinema__screen { touch-action:pan-y pinch-zoom; }
+.genesis-visor__img { display:block;width:100%;height:100%;object-fit:contain; }
+.genesis-visor__nav { display:flex;align-items:center;gap:.6rem; }
+.genesis-visor__nav button {
+  width:42px;height:42px;border:1px solid rgba(255,190,105,.5);border-radius:50%;
+  background:rgba(255,150,55,.12);color:#ffe2b0;font-size:1.5rem;line-height:1;cursor:pointer;
+}
+.genesis-visor__nav button:hover { background:rgba(255,150,55,.3); }
+.genesis-visor__count { min-width:3.6rem;text-align:center;color:#ffcb78;font:600 .72rem 'Cinzel',serif; }
+
+/* ═══════════════════════════════════════════════════
+   📜 NOVEDADES 14.0.0
+   ═══════════════════════════════════════════════════ */
+.version-card {
+  width:100%;margin:.3rem 0 1.6rem;padding:1.2rem 1.1rem;
+  border:1px solid var(--link-border);border-top:2px solid var(--ember);
+  background:linear-gradient(160deg,var(--glow),rgba(6,3,10,.82) 60%);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+}
+.version-card__tag { display:block;color:var(--ember);font:600 .6rem 'Cinzel',serif;letter-spacing:.18em; }
+.version-card__title { margin:.3rem 0 .35rem;color:var(--gold);font:900 clamp(1rem,4.4vw,1.3rem)/1.35 'Cinzel Decorative',serif; }
+.version-card__intro { color:#e2c9a8;font:italic .88rem/1.55 'IM Fell English',serif; }
+.version-card__bestias { display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.9rem 0; }
+.version-card__bestia {
+  padding:0;border:1px solid var(--link-border);background:#08070d;color:#f1d7b1;cursor:zoom-in;overflow:hidden;
+  font:600 .62rem/1.35 'Cinzel',serif;transition:border-color .25s,transform .25s;
+}
+.version-card__bestia:hover { border-color:var(--gold);transform:translateY(-2px); }
+.version-card__bestia img { display:block;width:100%;aspect-ratio:4/3;object-fit:cover; }
+.version-card__bestia span { display:block;padding:.45rem .25rem; }
+.version-card__lista { list-style:none;display:grid;gap:.45rem;color:#d8c0a2;font:.8rem/1.5 'Cinzel',serif; }
+.version-card__lista a { color:var(--gold);text-underline-offset:3px; }
+.version-card :is(a,button):focus-visible { outline:2px solid var(--gold);outline-offset:-2px; }
+@media(max-width:480px) { .version-card__bestias { grid-template-columns:repeat(2,1fr); } .version-card__bestia img { aspect-ratio:16/9; } }
+
+/* ═══════════════════════════════════════════════════
+   🎄 MODO NAVIDAD — destellos de la celebración
+   ═══════════════════════════════════════════════════ */
+.navidad-destello {
+  position:fixed;z-index:60;width:6px;height:6px;border-radius:50%;pointer-events:none;
+  background:currentColor;box-shadow:0 0 10px 2px currentColor;
+  animation:navidadDestello 1.3s cubic-bezier(.15,.7,.3,1) forwards;
+}
+@keyframes navidadDestello {
+  0% { opacity:1;transform:translate(0,0) scale(1); }
+  70% { opacity:.9; }
+  100% { opacity:0;transform:translate(var(--dx),calc(var(--dy) + 45px)) scale(.3); }
+}
+@media(prefers-reduced-motion:reduce) { .version-card__bestia { transition:none; } }
 
 </style>
 </head>
@@ -2093,7 +2176,7 @@
       <span class="stat-label">Monstruos</span>
     </div>
     <div class="stat">
-      <span class="stat-num">5</span>
+      <span class="stat-num">12</span>
       <span class="stat-label">Bestias Génesis</span>
     </div>
   </div>
@@ -2103,7 +2186,7 @@
     <span class="news-tag">NOVEDADES</span>
     <div class="news-track-wrap">
       <div class="news-track">
-        <span id="news-current" class="news-item">🎂 Nueva sección: Tarjeta de Cumpleaños</span>
+        <span id="news-current" class="news-item">🐲 Bestias Génesis 14.0.0: la manada ya son doce</span>
       </div>
     </div>
   </div>
@@ -2218,6 +2301,24 @@
       <span class="bday-spark"></span>
     </a>
   </div>
+
+  <!-- 📜 NOVEDADES 14.0.0 — al salir otra versión, cambiá los textos y las cuatro capturas -->
+  <section class="version-card" id="novedades-version" aria-labelledby="novedades-version-titulo">
+    <span class="version-card__tag">BESTIAS GÉNESIS · 14.0.0</span>
+    <h2 class="version-card__title" id="novedades-version-titulo">La manada ya son doce</h2>
+    <p class="version-card__intro">Cuatro criaturas nuevas entran a la galería. Tocá una para verla en grande.</p>
+    <div class="version-card__bestias">
+      <button class="version-card__bestia" type="button" data-visor="origami" aria-label="Ampliar captura: Dragón Origami"><img src="capturas-bestias/capturas-bestias_14.0.0/origami.png" alt="" loading="lazy" decoding="async"><span>Dragón Origami</span></button>
+      <button class="version-card__bestia" type="button" data-visor="arbol_ancestral" aria-label="Ampliar captura: Titán del Robledal"><img src="capturas-bestias/capturas-bestias_14.0.0/arbol_ancestral.png" alt="" loading="lazy" decoding="async"><span>Titán del Robledal</span></button>
+      <button class="version-card__bestia" type="button" data-visor="orca" aria-label="Ampliar captura: Orca Abisal"><img src="capturas-bestias/capturas-bestias_14.0.0/orca.png" alt="" loading="lazy" decoding="async"><span>Orca Abisal</span></button>
+      <button class="version-card__bestia" type="button" data-visor="flesh" aria-label="Ampliar captura: Flesh, el Coloso Óseo"><img src="capturas-bestias/capturas-bestias_14.0.0/flesh.png" alt="" loading="lazy" decoding="async"><span>Flesh, el Coloso Óseo</span></button>
+    </div>
+    <ul class="version-card__lista">
+      <li>🖼️ <a href="#galeria-bestias">Galería renovada</a>: las doce bestias, con capturas nuevas.</li>
+      <li>ᛟ <a href="#genesis-santuario">Santuario ampliado</a>: ahora responden doce espíritus, y podés coleccionarlos.</li>
+      <li>🎮 <a href="#cat-juegos">Descargá la 14.0.0</a> en la tienda que prefieras.</li>
+    </ul>
+  </section>
 
   <!-- ══════════════════════════════════════════
        🐲 TARJETA DE TESTERS — sección especial
@@ -2464,7 +2565,7 @@
       <section class="genesis-santuario" id="genesis-santuario" aria-labelledby="genesis-santuario-titulo">
         <span class="genesis-santuario__eyebrow">ᛟ SANTUARIO ANCESTRAL ᛟ</span>
         <h5 class="genesis-santuario__title" id="genesis-santuario-titulo">El llamado de las Bestias</h5>
-        <p class="genesis-santuario__intro">Seis espíritus. Un destino. Invoca una bestia y descubre el registro que el altar ha elegido para ti.</p>
+        <p class="genesis-santuario__intro">Doce espíritus. Un destino. Invoca una bestia y descubre el registro que el altar ha elegido para ti.</p>
         <div class="genesis-santuario__altar" aria-hidden="true">
           <div class="genesis-santuario__halo"></div>
           <div class="genesis-santuario__halo genesis-santuario__halo--inner"></div>
@@ -2474,14 +2575,25 @@
         </div>
         <div class="genesis-santuario__resultado" role="status" aria-live="polite" aria-atomic="true">
           <strong class="genesis-santuario__nombre" id="genesis-santuario-nombre">El altar aguarda tu llamado</strong>
-          <span class="genesis-santuario__afinidad" id="genesis-santuario-afinidad">✦ 6 ESPÍRITUS POR DESCUBRIR ✦</span>
+          <span class="genesis-santuario__afinidad" id="genesis-santuario-afinidad">✦ 12 ESPÍRITUS POR DESCUBRIR ✦</span>
           <p class="genesis-santuario__descripcion" id="genesis-santuario-descripcion">Pulsa «Invocar bestia» para comenzar el ritual.</p>
         </div>
         <div class="genesis-santuario__actions">
           <button class="genesis-santuario__btn" type="button" id="genesis-santuario-invocar">✦ Invocar bestia</button>
           <button class="genesis-santuario__btn genesis-santuario__btn--secundario" type="button" id="genesis-santuario-ver" hidden>↗ Ver su registro</button>
         </div>
-        <small class="genesis-santuario__disclaimer">Experiencia interactiva de esta web. No desbloquea criaturas ni modifica tu partida.</small>
+        <!-- 🗝️ COLECCIÓN: las runas las crea el script a partir de la lista "spirits" -->
+        <div class="genesis-coleccion">
+          <div class="genesis-coleccion__cabecera"><span>Tu colección</span><strong id="genesis-coleccion-cuenta">0/12</strong></div>
+          <div class="genesis-coleccion__barra" aria-hidden="true"><span id="genesis-coleccion-progreso"></span></div>
+          <div class="genesis-coleccion__runas" id="genesis-coleccion-runas" role="group" aria-label="Espíritus descubiertos"></div>
+          <div class="genesis-coleccion__sello" id="genesis-coleccion-sello" hidden>
+            <strong>👑 Alfa de los Doce</strong>
+            <p>Los doce espíritus respondieron a tu llamado. El altar arde en oro por ti.</p>
+            <button class="genesis-coleccion__reiniciar" type="button" id="genesis-coleccion-reiniciar">Empezar otra colección</button>
+          </div>
+        </div>
+        <small class="genesis-santuario__disclaimer">Tu colección se guarda solo en este navegador. Experiencia interactiva de esta web. No desbloquea criaturas ni modifica tu partida.</small>
       </section>
 
       <!-- 🖼️ ARCHIVO VISUAL: carrusel con las capturas del repositorio -->
@@ -2498,60 +2610,60 @@
           </div>
         </div>
         <div class="genesis-gallery__viewport" id="genesis-gallery-viewport" tabindex="0" aria-label="Carrusel de trece capturas. Usa las flechas izquierda y derecha para recorrerlo.">
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="lagarto">
             <img src="capturas-bestias/capturas-bestias_14.0.0/lagarto.png" alt="Lagarto en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🦎 Lagarto</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="abeja">
             <img src="capturas-bestias/capturas-bestias_14.0.0/abeja.png" alt="Abeja Reina en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🐝 Abeja Reina</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="dragon">
             <img src="capturas-bestias/capturas-bestias_14.0.0/dragon.png" alt="Dragón Primordial en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🐉 Dragón Primordial</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="escarabajo">
             <img src="capturas-bestias/capturas-bestias_14.0.0/escarabajo.png" alt="Escarabajo Bombardero en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🪲 Escarabajo Bombardero</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="pangolin">
             <img src="capturas-bestias/capturas-bestias_14.0.0/pangolin.png" alt="Pangolín de Obsidiana en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🦔 Pangolín de Obsidiana</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="lobo_alfa">
             <img src="capturas-bestias/capturas-bestias_14.0.0/lobo_alfa.png" alt="Lobo Alfa en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🐺 Lobo Alfa</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="ajolote">
             <img src="capturas-bestias/capturas-bestias_14.0.0/ajolote.png" alt="Leviatán de las Mareas en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🌊 Leviatán de las Mareas</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="trex">
             <img src="capturas-bestias/capturas-bestias_14.0.0/trex.png" alt="T-Rex Primordial en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🦖 T-Rex Primordial</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="origami">
             <img src="capturas-bestias/capturas-bestias_14.0.0/origami.png" alt="Dragón Origami en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🐉 Dragón Origami</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="arbol_ancestral">
             <img src="capturas-bestias/capturas-bestias_14.0.0/arbol_ancestral.png" alt="Titán del Robledal en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🌳 Titán del Robledal</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="orca">
             <img src="capturas-bestias/capturas-bestias_14.0.0/orca.png" alt="Orca Abisal en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🐋 Orca Abisal</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="flesh">
             <img src="capturas-bestias/capturas-bestias_14.0.0/flesh.png" alt="Flesh, el Coloso Óseo en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🦴 Flesh, el Coloso Óseo</figcaption>
           </figure>
-          <figure class="genesis-gallery__slide">
+          <figure class="genesis-gallery__slide" data-bestia="galeria">
             <img src="capturas-bestias/capturas-bestias_14.0.0/galeria.png" alt="Las doce bestias de Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🖼️ Galería de Bestias</figcaption>
           </figure>
         </div>
-        <p class="genesis-gallery__hint">Desliza, usa la rueda del ratón o pulsa las flechas para explorar las capturas.</p>
+        <p class="genesis-gallery__hint">Desliza, usa la rueda del ratón o pulsa las flechas para explorar. Toca una captura para verla en grande.</p>
       </section>
 
       <p class="genesis-avances__note">Avances en desarrollo. La disponibilidad se anunciará por los canales oficiales.</p>
@@ -3095,6 +3207,27 @@
 </div>
 
 <!-- 🎵 MÚSICA DE FONDO (playlist con tus 4 temas) -->
+<!-- 🔍 VISOR DE CAPTURAS — se llena desde la galería al abrirlo -->
+<dialog class="genesis-cinema genesis-visor" id="genesis-visor" aria-labelledby="genesis-visor-titulo">
+  <div class="genesis-cinema__panel">
+    <div class="genesis-cinema__header">
+      <div><span class="genesis-cinema__eyebrow">BESTIAS GÉNESIS • ARCHIVO VISUAL</span>
+        <h3 id="genesis-visor-titulo" aria-live="polite">Captura</h3>
+      </div>
+      <button type="button" class="genesis-cinema__close" aria-label="Cerrar visor">✕</button>
+    </div>
+    <div class="genesis-cinema__screen"><img class="genesis-visor__img" id="genesis-visor-img" alt=""></div>
+    <div class="genesis-cinema__footer">
+      <div class="genesis-visor__nav">
+        <button type="button" id="genesis-visor-prev" aria-label="Captura anterior">‹</button>
+        <span class="genesis-visor__count" id="genesis-visor-count"></span>
+        <button type="button" id="genesis-visor-next" aria-label="Captura siguiente">›</button>
+      </div>
+      <a id="genesis-visor-link" href="#" target="_blank" rel="noopener noreferrer">↗ Abrir imagen original</a>
+    </div>
+  </div>
+</dialog>
+
 <audio id="bg-music" preload="none"></audio>
 <div class="music-player" id="music-player">
   <button id="music-handle" class="music-handle" type="button" aria-label="Mostrar reproductor" aria-expanded="false" title="Reproductor de música">🎵</button>
@@ -3124,6 +3257,10 @@ const TEMA_KEY = 'dp_tema';
 let temaActual = localStorage.getItem(TEMA_KEY) === 'corrupcion' ? 'corrupcion' : 'fuego';
 document.documentElement.setAttribute('data-theme', temaActual);
 
+/* ── 🎄 MODO NAVIDAD — se prende solo del 1 de diciembre al 6 de enero, todos los años ── */
+const NAVIDAD_ACTIVA = true; // ← poné esto en false si no lo querés
+const NAVIDAD = NAVIDAD_ACTIVA && (hoy => hoy.getMonth() === 11 || (hoy.getMonth() === 0 && hoy.getDate() <= 6))(new Date());
+
 /* ── EMBER PARTICLES ── */
 const canvas = document.getElementById('bg');
 const ctx    = canvas.getContext('2d');
@@ -3145,7 +3282,9 @@ function reset(e) {
   e.speed = Math.random() * 0.7 + 0.15;
   e.drift = (Math.random() - 0.5) * 0.35;
   e.alpha = Math.random() * 0.5 + 0.1;
-  e.hue   = temaActual === 'corrupcion' ? (Math.random() * 50 + 280) : (Math.random() * 40 + 5);
+  e.hue   = temaActual === 'corrupcion' ? (Math.random() * 50 + 280)
+          : NAVIDAD ? (Math.random() * 14 + 38) // brasas doradas
+          : (Math.random() * 40 + 5);
   return e;
 }
 
@@ -3342,7 +3481,8 @@ if (genesisCinema) {
   const description = document.getElementById('genesis-santuario-descripcion');
   if (!altar || !invokeButton || !viewButton || !symbol || !name || !affinity || !description) return;
 
-  // Los seis registros están enlazados a elementos reales en el archivo de combate.
+  // Seis espíritus enlazan a su ficha del archivo de combate; los otros seis, a su captura en la galería.
+  // La descripción de estos últimos solo cuenta lo que se ve en la captura.
   const spirits = [
     {name:'🐺 Lobo Alfa', symbol:'🐺', affinity:'JUICIO DEL CIELO · ESFERA ELÉCTRICA',
      description:'Abre portales y concentra una gigantesca esfera que condena a los objetivos cercanos.', rgb:'236,65,94', target:'[data-skill="lobo"]'},
@@ -3355,12 +3495,98 @@ if (genesisCinema) {
     {name:'🦔 Pangolín de Obsidiana',symbol:'🦔',affinity:'DEFENSA · RUEDA DE OBSIDIANA',
      description:'Su defensa se transforma en una embestida rodante.',rgb:'190,132,255',target:'[data-skill="pangolin"]'},
     {name:'🦎 Lagarto',symbol:'🦎',affinity:'BESTIA ORIGEN · HIELO ANCESTRAL',
-     description:'Velocidad, sigilo y Hielo Ancestral marcan el origen del viaje.',rgb:'93,217,194',target:'[data-skill="lagarto"]'}
+     description:'Velocidad, sigilo y Hielo Ancestral marcan el origen del viaje.',rgb:'93,217,194',target:'[data-skill="lagarto"]'},
+    {name:'🌊 Leviatán de las Mareas',symbol:'🌊',affinity:'MAREAS · CRESTA DE HUESO',
+     description:'Luces abisales recorren su cuerpo azul bajo una cresta de hueso.',rgb:'70,150,255',target:'[data-bestia="ajolote"]'},
+    {name:'🦖 T-Rex Primordial',symbol:'🦖',affinity:'COLMILLOS · MANDÍBULA',
+     description:'Mirada dorada y una mandíbula erizada de colmillos.',rgb:'255,126,62',target:'[data-bestia="trex"]'},
+    {name:'🐉 Dragón Origami',symbol:'🐉',affinity:'PAPEL · PLIEGUES',
+     description:'Alas de papel plegado en magenta, turquesa y oro.',rgb:'226,130,232',target:'[data-bestia="origami"]'},
+    {name:'🌳 Titán del Robledal',symbol:'🌳',affinity:'BOSQUE · CORTEZA',
+     description:'Un tronco que camina, coronado de hojas y con una luz en lo más alto.',rgb:'98,220,120',target:'[data-bestia="arbol_ancestral"]'},
+    {name:'🐋 Orca Abisal',symbol:'🐋',affinity:'ABISMO · ALETA DORSAL',
+     description:'Una silueta negra de aleta afilada y dientes al descubierto.',rgb:'130,170,220',target:'[data-bestia="orca"]'},
+    {name:'🦴 Flesh, el Coloso Óseo',symbol:'🦴',affinity:'HUESO · COLMILLOS',
+     description:'Un coloso de hueso con alas desgarradas y largos colmillos curvos.',rgb:'240,170,100',target:'[data-bestia="flesh"]'}
   ];
   let previous = -1;
   let chosen = null;
+
+  /* 🗝️ COLECCIÓN — se guarda el id de cada bestia (lo que va entre comillas en su "target") */
+  const COLECCION_KEY = 'dp_santuario_coleccion';
+  const PRIORIDAD_NUEVAS = 0.65; // probabilidad de que salga una sin descubrir; subila para completar antes
+  const idDe     = s => s.target.match(/"(.+)"/)[1];
+  const cuenta   = document.getElementById('genesis-coleccion-cuenta');
+  const progreso = document.getElementById('genesis-coleccion-progreso');
+  const runas    = document.getElementById('genesis-coleccion-runas');
+  const sello    = document.getElementById('genesis-coleccion-sello');
+  const halladas = new Set();
+  try {
+    const guardadas = JSON.parse(localStorage.getItem(COLECCION_KEY));
+    if (Array.isArray(guardadas)) spirits.map(idDe).filter(id => guardadas.includes(id)).forEach(id => halladas.add(id));
+  } catch (e) { /* sin almacenamiento o dato dañado: empieza de cero */ }
+  function guardarColeccion() {
+    try { localStorage.setItem(COLECCION_KEY, JSON.stringify([...halladas])); } catch (e) { /* solo dura esta visita */ }
+  }
+  const botonesRuna = spirits.map(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.setProperty('--runa-rgb', s.rgb);
+    b.addEventListener('click', () => { if (!invokeButton.disabled) mostrarEspiritu(s); });
+    runas.appendChild(b);
+    return b;
+  });
+  function pintarColeccion(idNueva) {
+    spirits.forEach((s, i) => {
+      const b = botonesRuna[i], hallada = halladas.has(idDe(s));
+      b.className = 'genesis-coleccion__runa' + (hallada ? ' is-hallada' : '') + (idDe(s) === idNueva ? ' is-nueva' : '');
+      b.disabled = !hallada;
+      b.textContent = hallada ? s.symbol : '?';
+      b.title = hallada ? s.name : 'Sin descubrir';
+      b.setAttribute('aria-label', hallada ? 'Ver a ' + s.name : 'Espíritu sin descubrir');
+    });
+    const completa = halladas.size === spirits.length;
+    cuenta.textContent = halladas.size + '/' + spirits.length;
+    progreso.style.width = (halladas.size / spirits.length * 100) + '%';
+    sello.hidden = !completa;
+    altar.classList.toggle('is-completo', completa);
+  }
+  function mostrarEspiritu(s) {
+    chosen = s;
+    altar.style.setProperty('--ritual-rgb', s.rgb);
+    symbol.textContent = s.symbol;
+    name.textContent = s.name;
+    affinity.textContent = s.affinity;
+    description.textContent = s.description;
+    altar.classList.add('is-revelado');
+    viewButton.hidden = false;
+  }
+  document.getElementById('genesis-coleccion-reiniciar').addEventListener('click', () => {
+    if (invokeButton.disabled) return; // hay una invocación en curso
+    halladas.clear();
+    guardarColeccion();
+    pintarColeccion();
+    chosen = null;
+    altar.classList.remove('is-revelado');
+    altar.style.removeProperty('--ritual-rgb');
+    symbol.textContent = 'ᛟ';
+    name.textContent = 'El altar aguarda tu llamado';
+    affinity.textContent = `✦ ${spirits.length} ESPÍRITUS POR DESCUBRIR ✦`;
+    description.textContent = 'Pulsa «Invocar bestia» para comenzar el ritual.';
+    invokeButton.textContent = '✦ Invocar bestia';
+    viewButton.hidden = true;
+    invokeButton.focus();
+  });
+  pintarColeccion();
+  if (halladas.size) {
+    const faltan = spirits.length - halladas.size;
+    affinity.textContent = faltan ? `✦ ${faltan} POR DESCUBRIR ✦` : '✦ COLECCIÓN COMPLETA ✦';
+  }
+
   invokeButton.addEventListener('click', () => {
-    const nextCandidates = spirits.map((_,i)=>i).filter(i => i!==previous);
+    const todas = spirits.map((_,i)=>i).filter(i => i!==previous);
+    const nuevas = todas.filter(i => !halladas.has(idDe(spirits[i])));
+    const nextCandidates = nuevas.length && Math.random() < PRIORIDAD_NUEVAS ? nuevas : todas;
     const index = nextCandidates[Math.floor(Math.random()*nextCandidates.length)];
     previous = index;
     chosen = spirits[index];
@@ -3375,22 +3601,27 @@ if (genesisCinema) {
     invokeButton.disabled = true;
     viewButton.hidden = true;
     setTimeout(() => {
-      symbol.textContent = chosen.symbol;
-      name.textContent = chosen.name;
-      affinity.textContent = chosen.affinity;
-      description.textContent = chosen.description;
       altar.classList.remove('is-invocando');
-      altar.classList.add('is-revelado');
+      mostrarEspiritu(chosen);
+      const id = idDe(chosen);
+      if (!halladas.has(id)) {
+        halladas.add(id);
+        guardarColeccion();
+        pintarColeccion(id);
+        if (halladas.size === spirits.length) {
+          mostrarToastEgg('👑 ¡Los doce espíritus son tuyos! Alfa de los Doce');
+          lanzarFuegos();
+        }
+      }
       invokeButton.disabled = false;
       invokeButton.textContent = '✦ Invocar otra bestia';
-      viewButton.hidden = false;
     }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 730);
   });
   viewButton.addEventListener('click', () => {
     if (!chosen) return;
     const target = document.querySelector(chosen.target);
     if (!target) return;
-    target.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant':'smooth',block:'center'});
+    target.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant':'smooth',block:'center',inline:'center'});
     target.classList.remove('genesis-summoned');
     void target.offsetWidth;
     target.classList.add('genesis-summoned');
@@ -3401,7 +3632,7 @@ if (genesisCinema) {
 /* ══════════════════════════════════════════
    🌧️ LLUVIA
    ══════════════════════════════════════════ */
-const LLUVIA_ACTIVA = true; // ← poné esto en false si después no la querés
+const LLUVIA_ACTIVA = true; // ← poné esto en false si después no la querés (en Navidad la reemplaza la nieve)
 
 const rainCanvas = document.getElementById('rain');
 const rainCtx    = rainCanvas.getContext('2d');
@@ -3423,10 +3654,38 @@ function resetGota(g) {
   g.alpha = Math.random() * 0.22 + 0.06;
   return g;
 }
-const gotas = LLUVIA_ACTIVA ? Array.from({length: 110}, () => resetGota({})) : [];
+const gotas = LLUVIA_ACTIVA && !NAVIDAD ? Array.from({length: 110}, () => resetGota({})) : [];
+
+/* ❄️ NIEVE — usa el mismo canvas que la lluvia */
+function resetCopo(c, alInicio) {
+  c.x     = Math.random() * RW;
+  c.y     = alInicio ? Math.random() * RH : -6;
+  c.size  = Math.random() * 2.2 + 0.8;
+  c.speed = c.size * 0.35 + 0.2;
+  c.fase  = Math.random() * Math.PI * 2;
+  c.alpha = Math.random() * 0.4 + 0.2;
+  return c;
+}
+const nieveQuieta = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const copos = NAVIDAD && !nieveQuieta ? Array.from({length: 90}, () => resetCopo({}, true)) : [];
+function dibujarNieve() {
+  rainCtx.clearRect(0, 0, RW, RH);
+  copos.forEach(c => {
+    c.fase += 0.012;
+    c.x += Math.sin(c.fase) * 0.4;
+    c.y += c.speed;
+    if (c.y > RH + 6) resetCopo(c);
+    rainCtx.fillStyle = `rgba(235,244,255,${c.alpha})`;
+    rainCtx.beginPath();
+    rainCtx.arc(c.x, c.y, c.size, 0, Math.PI * 2);
+    rainCtx.fill();
+  });
+}
 
 function tickRain() {
-  if (LLUVIA_ACTIVA) {
+  if (NAVIDAD) {
+    dibujarNieve();
+  } else if (LLUVIA_ACTIVA) {
     rainCtx.clearRect(0, 0, RW, RH);
     rainCtx.lineCap = 'round';
     gotas.forEach(g => {
@@ -3910,10 +4169,11 @@ function dispersarFragmentosSalida(el) {
 }
 
 const NOVEDADES = [
+  '🐲 Bestias Génesis 14.0.0: la manada ya son doce',
+  '🦴 Nuevas en la galería: Origami, Robledal, Orca y Flesh',
   '🎂 Nueva sección: Tarjeta de Cumpleaños',
   '🎵 Sonando ahora: "Furia de Pattala"',
-  '🎬 Último video: Construyendo un videojuego 3D desde cero',
-  '🐺 V11 en desarrollo: Lobo Alfa y su dominio carmesí'
+  '🎬 Último video: Construyendo un videojuego 3D desde cero'
 ];
 let novedadActual = 0;
 const newsEl = document.getElementById('news-current');
@@ -4017,6 +4277,34 @@ document.querySelectorAll('.stat-num').forEach(el => {
 });
 
 /* ── 🎄 COUNTDOWN — próxima actualización (Actualización 10) ── */
+/* 🎆 Celebración al llegar a cero: una sola vez por visitante, y solo en Navidad */
+function celebrarLanzamiento(objetivo) {
+  const clave = 'dp_celebrado_' + objetivo;
+  if (!NAVIDAD || localStorage.getItem(clave)) return;
+  localStorage.setItem(clave, '1');
+  mostrarToastEgg('🎄 ¡La espera terminó! Bestias Génesis se actualiza 🔥');
+  lanzarFuegos();
+}
+/* 🎆 Fuegos artificiales: los usan la cuenta regresiva y la colección del santuario */
+function lanzarFuegos() {
+  if (prefersReducedMotion) return;
+  const colores = ['#ffd700', '#ff8c00', '#ff4500', '#f4f8ff'];
+  for (let i = 0; i < 8; i++) {
+    setTimeout(() => {
+      const x = window.innerWidth  * (0.15 + Math.random() * 0.7);
+      const y = window.innerHeight * (0.15 + Math.random() * 0.45);
+      for (let j = 0; j < 22; j++) {
+        const d = document.createElement('span');
+        const ang = (j / 22) * Math.PI * 2, radio = 60 + Math.random() * 70;
+        d.className = 'navidad-destello';
+        d.style.cssText = `left:${x}px;top:${y}px;color:${colores[(i + j % 2) % colores.length]};--dx:${Math.cos(ang) * radio}px;--dy:${Math.sin(ang) * radio}px`;
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 1300);
+      }
+    }, i * 320);
+  }
+}
+
 (function initCountdown() {
   const card = document.getElementById('countdown-actualizacion');
   if (!card) return;
@@ -4026,7 +4314,7 @@ document.querySelectorAll('.stat-num').forEach(el => {
   const numM    = card.querySelector('[data-unit="m"]');
   const numS    = card.querySelector('[data-unit="s"]');
   const numsWrap = card.querySelector('.countdown-nums');
-  let intervalo = null;
+  let intervalo = null, terminado = false;
 
   function pad(n) { return String(n).padStart(2, '0'); }
 
@@ -4035,6 +4323,8 @@ document.querySelectorAll('.stat-num').forEach(el => {
     if (restante <= 0) {
       if (numsWrap) numsWrap.innerHTML = '<span class="countdown-done">🔥 ¡Ya está disponible!</span>';
       if (intervalo) clearInterval(intervalo);
+      terminado = true;
+      cuandoIntroTermine(() => celebrarLanzamiento(target));
       return;
     }
     const seg   = Math.floor(restante / 1000);
@@ -4049,7 +4339,7 @@ document.querySelectorAll('.stat-num').forEach(el => {
   }
 
   actualizarCountdown();
-  intervalo = setInterval(actualizarCountdown, 1000);
+  if (!terminado) intervalo = setInterval(actualizarCountdown, 1000);
 })();
 
 /* ── 🔥 CHISPAS — estela del cursor y ráfaga al hacer clic ── */
@@ -4140,6 +4430,75 @@ if (avatarWrapTilt && avatarRingTilt && !prefersReducedMotion && hoverFino) {
   });
   window.addEventListener('resize', updateControls, { passive: true });
   updateControls();
+})();
+
+/* ═══════════════════════════════════════════════════
+   🔍 VISOR DE CAPTURAS — flechas, teclado, deslizar y Esc
+   ═══════════════════════════════════════════════════ */
+(() => {
+  const visor = document.getElementById('genesis-visor');
+  const slides = [...document.querySelectorAll('.genesis-gallery__slide')];
+  if (!visor || !slides.length) return;
+  const img    = document.getElementById('genesis-visor-img');
+  const titulo = document.getElementById('genesis-visor-titulo');
+  const cuenta = document.getElementById('genesis-visor-count');
+  const enlace = document.getElementById('genesis-visor-link');
+  const pantalla = visor.querySelector('.genesis-cinema__screen');
+  let actual = 0, desdeGaleria = false;
+
+  function mostrar(indice) {
+    actual = (indice + slides.length) % slides.length;
+    const original = slides[actual].querySelector('img');
+    img.src = original.src;
+    img.alt = original.alt;
+    titulo.textContent = slides[actual].querySelector('figcaption').textContent.trim();
+    cuenta.textContent = `${actual + 1} / ${slides.length}`;
+    enlace.href = original.src;
+  }
+  function abrir(indice, galeria) {
+    // Si el navegador no soporta <dialog>, se abre la imagen original.
+    if (typeof visor.showModal !== 'function') {
+      window.open(slides[indice].querySelector('img').src, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    desdeGaleria = galeria;
+    mostrar(indice);
+    visor.showModal();
+  }
+
+  slides.forEach((slide, i) => {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'genesis-gallery__open';
+    boton.setAttribute('aria-label', 'Ampliar captura: ' + slide.querySelector('figcaption').textContent.trim());
+    boton.addEventListener('click', () => abrir(i, true));
+    slide.appendChild(boton);
+  });
+  document.querySelectorAll('[data-visor]').forEach(boton => {
+    const i = slides.findIndex(s => s.dataset.bestia === boton.dataset.visor);
+    if (i >= 0) boton.addEventListener('click', () => abrir(i, false));
+  });
+
+  document.getElementById('genesis-visor-prev').addEventListener('click', () => mostrar(actual - 1));
+  document.getElementById('genesis-visor-next').addEventListener('click', () => mostrar(actual + 1));
+  visor.querySelector('.genesis-cinema__close').addEventListener('click', () => visor.close());
+  visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); mostrar(actual + 1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); mostrar(actual - 1); }
+  });
+  let toqueX = null;
+  pantalla.addEventListener('touchstart', e => { toqueX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  pantalla.addEventListener('touchend', e => {
+    if (toqueX === null) return;
+    const dx = e.changedTouches[0].clientX - toqueX;
+    toqueX = null;
+    if (Math.abs(dx) > 45) mostrar(actual + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  // Al cerrar, el carrusel queda en la última captura vista.
+  visor.addEventListener('close', () => {
+    if (desdeGaleria) slides[actual].querySelector('.genesis-gallery__open').focus();
+  });
 })();
 </script>
 </body>
