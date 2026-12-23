@@ -51,7 +51,7 @@
 
   *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
   html { transition: background-color 0.5s ease; }
-  body, .link-btn, .profile-name, .avatar-ring, .mega-title, .bday-title,
+  body, .link-btn, .profile-name, .avatar-ring, .mega-title,
   .stat-num, .link-icon {
     transition: background-color 0.5s ease, border-color 0.5s ease,
                 color 0.5s ease, filter 0.5s ease, left 0.35s cubic-bezier(.4,1.6,.4,1);
@@ -926,35 +926,6 @@
   /* ══════════════════════════════════════════
      🎂 TARJETA DE CUMPLEAÑOS — sección especial
      ══════════════════════════════════════════ */
-  .bday-section {
-    width: 100%;
-    margin: 0.3rem 0 1.6rem;
-    animation: fadeUp 0.8s ease both;
-  }
-  .bday-section .rune-divider { margin-bottom: 0.8rem; }
-  .bday-title {
-    text-align: center;
-    font-family: 'Cinzel Decorative', serif;
-    font-size: clamp(1rem, 4vw, 1.25rem);
-    font-weight: 900;
-    background: linear-gradient(135deg, var(--bday1), var(--bday2) 40%, var(--bday3) 75%, var(--bday4));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.35rem;
-    filter: drop-shadow(0 0 14px var(--glow-text));
-  }
-  .bday-desc {
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: 0.8rem;
-    color: #d6b3b6;
-    text-align: center;
-    max-width: 360px;
-    margin: 0 auto 1rem;
-    line-height: 1.6;
-  }
   .bday-card {
     position: relative;
     display: flex;
@@ -1036,41 +1007,6 @@
   /* ══════════════════════════════════════════
      🐲 TARJETA DE TESTERS — borde rojo ↔ morado
      ══════════════════════════════════════════ */
-  .testers-section {
-    width: 100%;
-    margin: 0.3rem 0 1.6rem;
-    animation: fadeUp 0.8s ease both;
-  }
-  .testers-section .rune-divider { margin-bottom: 0.8rem; }
-  .testers-title {
-    text-align: center;
-    font-family: 'Cinzel Decorative', serif;
-    font-size: clamp(1rem, 4vw, 1.25rem);
-    font-weight: 900;
-    background: linear-gradient(135deg, #ff1050, #b000ff 50%, #ff1050);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.35rem;
-    filter: drop-shadow(0 0 14px rgba(180,0,255,0.5));
-    animation: testersTitleShift 4s linear infinite;
-  }
-  @keyframes testersTitleShift {
-    0%   { background-position: 0% 50%; }
-    100% { background-position: 200% 50%; }
-  }
-  .testers-desc {
-    font-family: 'IM Fell English', serif;
-    font-style: italic;
-    font-size: 0.8rem;
-    color: #e3b8ff;
-    text-align: center;
-    max-width: 400px;
-    margin: 0 auto 1rem;
-    line-height: 1.6;
-  }
   .testers-card {
     position: relative;
     display: flex;
@@ -2055,7 +1991,7 @@
    🔴⚫ ESTILO ROJO — tarjetas rojas con borde negro,
    letras con borde que cambia de color y zarpazos
    ═══════════════════════════════════════════════════ */
-.section-title, .mega-title, .bday-title, .testers-title,
+.section-title, .mega-title,
 .genesis-avances h4, .genesis-santuario__title, .genesis-gallery__heading h5 {
   background:none;color:#fff0f3;-webkit-text-fill-color:#fff0f3;filter:none;
   -webkit-text-stroke:3px #ff1030;paint-order:stroke fill;letter-spacing:.06em;
@@ -2115,15 +2051,27 @@
   animation:rasgar .5s ease-out both; }
 /* Corriente que recorre los separadores */
 .rune-divider { position:relative; }
-.rune-divider::after { content:'';position:absolute;left:0;top:50%;width:70px;height:2px;margin-top:-1px;border-radius:2px;
+.rune-divider span::after { content:'';position:absolute;left:0;top:50%;width:70px;height:2px;margin-top:-1px;border-radius:2px;
   background:linear-gradient(90deg,transparent,#ff1a2e,#fff,transparent);animation:corriente 3.6s ease-in-out infinite; }
 .rune-divider { overflow:hidden; }
 @keyframes corriente { from { transform:translateX(-80px); } to { transform:translateX(min(560px,100vw)); } }
 @media(prefers-reduced-motion:reduce) {
-  .section-title, .mega-title, .bday-title, .testers-title, .genesis-avances h4, .genesis-santuario__title,
+  .section-title, .mega-title, .genesis-avances h4, .genesis-santuario__title,
   .genesis-gallery__heading h5, .link-btn::before, .link-btn .link-icon, .section-header::after { animation:none!important; }
-  .rune-divider::after, .zarpazo { display:none; }
+  .rune-divider span::after, .zarpazo { display:none; }
 }
+
+/* ⭐ DESTACADOS — las tres tarjetas comparten el filo rojo y el borde negro */
+.destacados { margin-bottom:2rem; }
+.destacados :is(.bday-card,.testers-card) {
+  --filo:255,26,46;border:3px solid rgb(var(--filo));animation:none;
+  background:linear-gradient(115deg,#8f0716,#4a030c 55%,#76060f);
+  box-shadow:inset 0 0 0 5px #000,inset 0 0 30px 5px rgba(var(--filo),.34);
+}
+.destacados .testers-card { --filo:190,40,255;background:linear-gradient(115deg,#7a0838,#3a0344 55%,#5a0660); }
+.destacados :is(.bday-label,.testers-label) { color:#ffecee;-webkit-text-stroke:3px #000;paint-order:stroke fill; }
+.destacados :is(.bday-sub,.testers-sub) { color:#f3d3d6; }
+.destacados :is(.bday-arrow,.testers-arrow) { color:#ffb3b9; }
 </style>
 </head>
 <body>
@@ -2349,16 +2297,28 @@
   </div>
 
   <!-- ══════════════════════════════════════════
-       🎂 TARJETA DE CUMPLEAÑOS — sección especial
+       ⭐ DESTACADOS — para sumar otro, pegá su tarjeta acá adentro
        ══════════════════════════════════════════ -->
-  <div class="bday-section">
-    <div class="rune-divider"><span>🎂</span></div>
-    <h2 class="bday-title">Mi Tarjeta de Cumpleaños</h2>
-    <p class="bday-desc">La página que me regalé a mí mismo. Un rincón especial del universo Dragón Primordial, hecho con cariño.</p>
+  <div class="rune-divider"><span>⭐</span></div>
+  <div class="section-header" id="destacados">
+    <h2 class="section-title">⭐ Destacados</h2>
+    <p class="section-desc">Lo que no te podés perder del universo Dragón Primordial.</p>
+  </div>
+  <div class="links destacados">
+    <a class="link-btn link-musica" href="https://dragonprimordial12-netizen.github.io/Lobby_Music_Generator/" target="_blank">
+      <span class="link-icon">🎵</span>
+      <div class="link-text">
+        <span class="link-musica__tag">Música</span>
+        <span class="link-label">Lobby Music Generator</span>
+        <span class="link-sub">Generá música épica, oscura o mística de fondo para tu juego o stream.</span>
+      </div>
+      <span class="link-musica__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="link-arrow">▶</span>
+    </a>
     <a class="bday-card" href="https://dragonprimordial12-netizen.github.io/Tarjeta-cumple-dragon-primordial-HTML/#grito" target="_blank">
       <span class="bday-icon">🎂</span>
       <div class="bday-text">
-        <span class="bday-label">Entrá a la Tarjeta 🐉</span>
+        <span class="bday-label">Mi Tarjeta de Cumpleaños 🐉</span>
         <span class="bday-sub">Soplá las velitas y mirá la sorpresa 🕯️✨</span>
       </div>
       <span class="bday-arrow">▶</span>
@@ -2367,19 +2327,11 @@
       <span class="bday-spark"></span>
       <span class="bday-spark"></span>
     </a>
-  </div>
-
-  <!-- ══════════════════════════════════════════
-       🐲 TARJETA DE TESTERS — sección especial
-       ══════════════════════════════════════════ -->
-  <div class="testers-section">
-    <div class="rune-divider"><span>🐲</span></div>
-    <h2 class="testers-title">Buscamos Testers Android</h2>
     <a class="testers-card" href="https://dragonp-peticionese1-f347a3.gitlab.io/testers.html" target="_blank" rel="noopener noreferrer">
       <span class="testers-icon">🐲</span>
       <div class="testers-text">
-        <span class="testers-label">Prueba cerrada v15.0.0</span>
-        <span class="testers-sub">Únete en 2 pasos y jugá Bestias Génesis antes que nadie 👻</span>
+        <span class="testers-label">Buscamos Testers Android</span>
+        <span class="testers-sub">Prueba cerrada v15.0.0 · Únete en 2 pasos y jugá antes que nadie 👻</span>
       </div>
       <span class="testers-arrow">▶</span>
       <span class="testers-spark"></span>
@@ -2981,16 +2933,6 @@
     <p class="section-desc">Herramientas de audio para tu stream o tus videos.</p>
   </div>
   <div class="links">
-    <a class="link-btn link-musica" href="https://dragonprimordial12-netizen.github.io/Lobby_Music_Generator/" target="_blank">
-      <span class="link-icon">🎵</span>
-      <div class="link-text">
-        <span class="link-musica__tag">★ Destacado</span>
-        <span class="link-label">Lobby Music Generator</span>
-        <span class="link-sub">Generá música épica, oscura o mística de fondo para tu juego o stream.</span>
-      </div>
-      <span class="link-musica__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="link-arrow">▶</span>
-    </a>
     <a class="link-btn" href="https://dragonprimordial12-netizen.github.io/Modulador_Voz/" target="_blank">
       <span class="link-icon">🎙️</span>
       <div class="link-text">
