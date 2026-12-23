@@ -30,6 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@1&display=swap" rel="stylesheet">
 <style>
   :root {
+    --filo:255,26,46; --filo2:255,31,160; --seccion:255,26,46; /* color del elemento de cada sección */
     --fire:   #d90416;
     --ember:  #ff1f2e;
     --gold:   #ff4d57;
@@ -2007,17 +2008,17 @@
 .link-label, .stat-num, .countdown-title, .qr-label {
   -webkit-text-stroke:3px #000;paint-order:stroke fill;
 }
-.link-label, .link-musica .link-label { color:#ffecee;text-shadow:0 0 14px rgba(255,20,40,.45); }
+.link-label, .link-musica .link-label { color:#fff4f5;text-shadow:0 0 14px rgba(var(--filo),.6); }
 
 /* Tarjetas: borde negro por fuera y filo de color por dentro */
-.link-btn { --filo:255,26,46;border:2px solid rgb(var(--filo));
-  background:linear-gradient(115deg,#8f0716,#4a030c 55%,#76060f);
+.link-btn { border:2px solid rgb(var(--filo));
+  background:linear-gradient(115deg,rgba(var(--filo),.5),rgba(var(--filo),.2) 55%,rgba(var(--filo),.4)),#08040a;
   box-shadow:inset 0 0 0 4px #000,inset 0 0 24px 4px rgba(var(--filo),.18); }
 .social-links .link-btn, .link-btn.featured, .link-btn.link-musica { border:3px solid rgb(var(--filo));box-shadow:inset 0 0 0 5px #000,inset 0 0 30px 5px rgba(var(--filo),.34); }
-.juegos-links .link-btn { --filo:45,140,255;border-color:rgb(var(--filo)); }
+.juegos-links .link-btn { border-color:rgb(var(--filo)); }
 .juegos-links .link-btn .link-label { color:#ffecee; }
-.link-btn .link-arrow { color:#ffb3b9; }
-.link-btn .link-sub, .link-btn:hover .link-sub { color:#f3d3d6; }
+.link-btn .link-arrow { color:#fff;opacity:.7; }
+.link-btn .link-sub, .link-btn:hover .link-sub { color:#f1e6ea; }
 
 /* Destello que cruza la tarjeta enfocada (celular) o bajo el mouse */
 .link-btn::before { width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);left:-60%;transition:none; }
@@ -2032,9 +2033,9 @@
 .section-header::after {
   content:'';position:absolute;left:50%;top:-18px;width:170px;height:84px;margin-left:-85px;pointer-events:none;opacity:0;
   background:
-    linear-gradient(115deg,transparent 29%,#ff1a2e 30%,#fff 31%,#ff1a2e 32%,transparent 33%),
-    linear-gradient(115deg,transparent 47%,#ff1a2e 48%,#fff 49.5%,#ff1a2e 51%,transparent 52%),
-    linear-gradient(115deg,transparent 66%,#ff1a2e 67%,#fff 68%,#ff1a2e 69%,transparent 70%);
+    linear-gradient(115deg,transparent 29%,rgb(var(--filo)) 30%,#fff 31%,rgb(var(--filo)) 32%,transparent 33%),
+    linear-gradient(115deg,transparent 47%,rgb(var(--filo)) 48%,#fff 49.5%,rgb(var(--filo)) 51%,transparent 52%),
+    linear-gradient(115deg,transparent 66%,rgb(var(--filo)) 67%,#fff 68%,rgb(var(--filo)) 69%,transparent 70%);
 }
 .section-header.rasgada::after { animation:rasgar .75s ease-out .15s both; }
 @keyframes rasgar {
@@ -2064,14 +2065,77 @@
 /* ⭐ DESTACADOS — las tres tarjetas comparten el filo rojo y el borde negro */
 .destacados { margin-bottom:2rem; }
 .destacados :is(.bday-card,.testers-card) {
-  --filo:255,26,46;border:3px solid rgb(var(--filo));animation:none;
-  background:linear-gradient(115deg,#8f0716,#4a030c 55%,#76060f);
+  --filo:255,60,150;border:3px solid rgb(var(--filo));animation:none;
+  background:linear-gradient(115deg,rgba(var(--filo),.5),rgba(var(--filo),.2) 55%,rgba(var(--filo),.4)),#08040a;
   box-shadow:inset 0 0 0 5px #000,inset 0 0 30px 5px rgba(var(--filo),.34);
 }
-.destacados .testers-card { --filo:190,40,255;background:linear-gradient(115deg,#7a0838,#3a0344 55%,#5a0660); }
+.destacados .testers-card { --filo:165,60,255; }
 .destacados :is(.bday-label,.testers-label) { color:#ffecee;-webkit-text-stroke:3px #000;paint-order:stroke fill; }
 .destacados :is(.bday-sub,.testers-sub) { color:#f3d3d6; }
 .destacados :is(.bday-arrow,.testers-arrow) { color:#ffb3b9; }
+
+/* ═══════════════════════════════════════════════════
+   🐉 UN ELEMENTO POR SECCIÓN — cambiá acá los colores
+   --filo: color principal · --filo2: el que late en el título
+   ═══════════════════════════════════════════════════ */
+#destacados, #destacados + .links { --filo:255,26,46;--filo2:255,60,150; }
+#cat-juegos, #cat-juegos + .links { --filo:45,140,255;--filo2:130,225,255; }
+#cat-comunidad, #cat-comunidad + .links { --filo:0,185,200;--filo2:60,120,255; }
+#cat-bestias, #cat-bestias + .links { --filo:255,26,46;--filo2:255,90,20; }
+#cat-peticiones, #cat-peticiones + .links { --filo:40,195,90;--filo2:0,220,170; }
+#cat-arte, #cat-arte + .links { --filo:255,50,170;--filo2:150,70,255; }
+#cat-filosofia, #cat-filosofia + .links { --filo:135,80,255;--filo2:60,60,200; }
+#cat-vtuber, #cat-vtuber + .links { --filo:225,60,255;--filo2:255,50,130; }
+#cat-streaming, #cat-streaming + .links { --filo:255,90,20;--filo2:255,26,46; }
+#cat-ajedrez, #cat-ajedrez + .links { --filo:135,205,255;--filo2:190,170,255; }
+#cat-herramientas, #cat-herramientas + .links { --filo:145,162,190;--filo2:90,140,220; }
+#cat-venta, #cat-venta + .links { --filo:0,215,155;--filo2:0,170,230; }
+#cat-redes, #cat-redes + .links { --filo:220,15,60;--filo2:150,0,90; }
+#cat-extras, #cat-extras + .links { --filo:140,215,30;--filo2:30,190,90; }
+.section-header .section-title, .cria .section-title { animation-name:bordeElemento;animation-duration:4s; }
+@keyframes bordeElemento {
+  0%,100% { -webkit-text-stroke-color:rgb(var(--filo));text-shadow:0 0 16px rgba(var(--filo),.65); }
+  50%     { -webkit-text-stroke-color:rgb(var(--filo2));text-shadow:0 0 16px rgba(var(--filo2),.65); }
+}
+.elemento { display:inline-block;margin:.45rem 0 .15rem;padding:.22rem .7rem;border:1px solid rgba(var(--filo),.7);border-radius:999px;
+  background:rgba(var(--filo),.16);color:#fff;font:600 .68rem/1.3 'Cinzel',serif;letter-spacing:.08em; }
+.cat-nav a.active { border-color:rgb(var(--seccion));background:rgba(var(--seccion),.3);color:#fff; }
+.scroll-progress { background:rgb(var(--seccion)); }
+
+/* 🚪 Entrada con sonido */
+.intro-loader { cursor:pointer;touch-action:none; }
+.intro-puerta { display:none;flex-direction:column;align-items:center;gap:.7rem; }
+.esperando .intro-bar { display:none; }
+.esperando .intro-puerta { display:flex;animation:fadeUp .5s ease both; }
+.intro-despertar { padding:.95rem 1.5rem;border:3px solid #ff1a2e;background:#8f0716;box-shadow:inset 0 0 0 4px #000,0 0 26px rgba(255,26,46,.5);
+  color:#fff;font:700 1rem 'Cinzel',serif;cursor:pointer;animation:puertaLate 1.5s ease-in-out infinite; }
+.intro-silencio { min-height:44px;padding:0 1rem;border:0;background:none;color:#cdb9bc;font:italic .95rem 'IM Fell English',serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
+@keyframes puertaLate { 50% { transform:scale(1.05); } }
+
+/* 🥚 Criá tu dragón */
+.cria { --filo2:var(--filo);width:100%;margin:0 0 2.2rem;padding:1.4rem 1.1rem;text-align:center;border:3px solid rgb(var(--filo));
+  background:radial-gradient(circle at 50% 38%,rgba(var(--filo),.38),transparent 62%),#08040a;box-shadow:inset 0 0 0 5px #000; }
+.cria__intro { margin-top:.4rem;color:#e6d8dc;font:italic .95rem/1.5 'IM Fell English',serif; }
+.cria__nido { position:relative;display:grid;place-items:center;height:128px; }
+.cria__bicho { line-height:1;filter:drop-shadow(0 0 16px rgb(var(--filo)));animation:criaRespira 2.6s ease-in-out infinite; }
+.cria__bicho.sacude { animation:criaSacude .5s ease; }
+.primordial .cria__bicho { filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 26px rgb(var(--filo))); }
+.cria__nido i { position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:rgb(var(--filo));box-shadow:0 0 10px rgb(var(--filo));pointer-events:none;animation:criaChispa .85s ease-out both; }
+@keyframes criaRespira { 50% { transform:translateY(-5px) scale(1.04); } }
+@keyframes criaSacude { 20% { transform:rotate(-14deg) scale(1.1); } 45% { transform:rotate(12deg) scale(1.15); } 70% { transform:rotate(-7deg); } }
+@keyframes criaChispa { to { opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2); } }
+.cria__etapa { color:#fff;font:700 1.05rem 'Cinzel',serif; }
+.cria__barra { height:10px;margin:.6rem auto .45rem;max-width:300px;border:2px solid #000;outline:1px solid rgba(var(--filo),.8);background:#17101a;overflow:hidden; }
+.cria__barra i { display:block;height:100%;background:rgb(var(--filo));transform-origin:left;transform:scaleX(0);transition:transform .5s ease; }
+.cria__dato { color:#d9c8cd;font:.8rem/1.5 'Cinzel',serif; }
+.cria__elementos, .cria__acciones { display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;margin-top:.9rem; }
+.cria__elementos button { width:46px;height:46px;border:2px solid #4a3d45;border-radius:50%;background:#0d070f;font-size:1.2rem;cursor:pointer; }
+.cria__elementos button[aria-pressed="true"] { border-color:rgb(var(--filo));box-shadow:0 0 14px rgba(var(--filo),.8); }
+.cria__btn { min-height:46px;padding:0 1.2rem;border:2px solid rgb(var(--filo));background:rgba(var(--filo),.3);box-shadow:inset 0 0 0 3px #000;color:#fff;font:600 .88rem 'Cinzel',serif;cursor:pointer; }
+.cria__btn:disabled { opacity:.6;cursor:default; }
+.cria__btn[hidden] { display:none; }
+.cria button:focus-visible, .intro-puerta button:focus-visible { outline:2px solid #fff;outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { .cria__bicho, .cria__bicho.sacude, .intro-despertar { animation:none; } .cria .section-title { animation:none!important; } }
 </style>
 </head>
 <body>
@@ -2082,6 +2146,10 @@
     <div class="intro-ring"><img class="intro-icon" src="Icono.webp" alt="Dragón Primordial"></div>
     <div class="intro-title">DRAGÓN PRIMORDIAL</div>
     <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+    <div class="intro-puerta">
+      <button id="intro-despertar" class="intro-despertar" type="button">🔥 Despertar al dragón</button>
+      <button id="intro-silencio" class="intro-silencio" type="button">Entrar sin sonido</button>
+    </div>
   </div>
 </div>
 
@@ -2201,7 +2269,7 @@
     <span class="news-tag">NOVEDADES</span>
     <div class="news-track-wrap">
       <div class="news-track">
-        <span id="news-current" class="news-item">🐲 Bestias Génesis 15.0.0: la manada ya son doce</span>
+        <span id="news-current" class="news-item">🐲 Bestias Génesis 15.0.0 ya está disponible</span>
       </div>
     </div>
   </div>
@@ -2341,6 +2409,27 @@
     </a>
   </div>
 
+  <!-- 🥚 CRIÁ TU DRAGÓN — crece explorando la página, se guarda en este navegador -->
+  <section class="cria" id="cria-dragon" aria-labelledby="cria-titulo">
+    <h2 class="section-title" id="cria-titulo">🥚 Criá tu Dragón</h2>
+    <p class="cria__intro">Dale fuego y explorá las secciones: cada una lo hace crecer.</p>
+    <div class="cria__nido"><span class="cria__bicho" id="cria-bicho" aria-hidden="true">🥚</span></div>
+    <p class="cria__etapa" id="cria-etapa" aria-live="polite">Huevo de dragón</p>
+    <div class="cria__barra" aria-hidden="true"><i id="cria-barra"></i></div>
+    <p class="cria__dato" id="cria-dato"></p>
+    <div class="cria__elementos" role="group" aria-label="Elemento de tu dragón">
+      <button type="button" data-rgb="255,26,46" aria-label="Fuego" title="Fuego">🔥</button>
+      <button type="button" data-rgb="45,140,255" aria-label="Rayo" title="Rayo">⚡</button>
+      <button type="button" data-rgb="135,205,255" aria-label="Hielo" title="Hielo">❄️</button>
+      <button type="button" data-rgb="40,195,90" aria-label="Bosque" title="Bosque">🌿</button>
+      <button type="button" data-rgb="135,80,255" aria-label="Sombra" title="Sombra">🌑</button>
+    </div>
+    <div class="cria__acciones">
+      <button type="button" id="cria-fuego" class="cria__btn">🔥 Dar fuego</button>
+      <button type="button" id="cria-rugir" class="cria__btn" hidden>🐲 ¡Rugir!</button>
+    </div>
+  </section>
+
   <!-- ══════════════════════════════════════════
        ATOMBIO — todas las categorías
        ══════════════════════════════════════════ -->
@@ -2369,6 +2458,7 @@
   <!-- 🎮 JUGÁ LOS JUEGOS -->
   <div class="section-header" id="cat-juegos">
     <h3 class="section-title">🎮 Jugá los Juegos</h3>
+    <span class="elemento">⚡ Dragón de Rayo</span>
     <p class="section-desc">Seis tiendas para conocer y descargar Bestias Génesis 15.0.0. Elegí tu plataforma.</p>
   </div>
   <div class="links juegos-links">
@@ -2706,6 +2796,7 @@
   <!-- 💬 COMUNIDAD -->
   <div class="section-header" id="cat-comunidad">
     <h3 class="section-title">💬 Comunidad</h3>
+    <span class="elemento">🌊 Dragón de Marea</span>
     <p class="section-desc">Metete a hablar de bestias, monstruos y toda la Era Salvaje.</p>
   </div>
   <div class="links">
@@ -2730,6 +2821,7 @@
   <!-- 🔥 BESTIAS Y MONSTRUOS -->
   <div class="section-header" id="cat-bestias">
     <h3 class="section-title">🔥 Bestias y Monstruos 🔥</h3>
+    <span class="elemento">🔥 Dragón de Fuego</span>
     <p class="section-desc">Todo sobre el juego — el mundo, sus criaturas y cómo dominar la Era Salvaje.</p>
   </div>
   <div class="links">
@@ -2810,6 +2902,7 @@
   <!-- 📋 PETICIONES -->
   <div class="section-header" id="cat-peticiones">
     <h3 class="section-title">📋 Peticiones para Nuevas Bestias</h3>
+    <span class="elemento">🌿 Dragón de Bosque</span>
     <p class="section-desc">Aquí podrás ver la galería de las bestias que ya están aprobadas y también enviar peticiones.</p>
   </div>
   <div class="links">
@@ -2842,6 +2935,7 @@
   <!-- 🎨 ARTE -->
   <div class="section-header" id="cat-arte">
     <h3 class="section-title">🎨 Arte</h3>
+    <span class="elemento">🌸 Dragón Prismático</span>
     <p class="section-desc">Herramientas y espacios creativos del universo Dragón Primordial.</p>
   </div>
   <div class="links">
@@ -2874,6 +2968,7 @@
   <!-- 🩷 FILOSOFÍA -->
   <div class="section-header" id="cat-filosofia">
     <h3 class="section-title">🩷 Filosofía</h3>
+    <span class="elemento">🌑 Dragón de Sombra</span>
     <p class="section-desc">Preguntas que incomodan y experimentos mentales para detenerte a pensar.</p>
   </div>
   <div class="links">
@@ -2930,6 +3025,7 @@
   <!-- 🎙️ VTUBER -->
   <div class="section-header" id="cat-vtuber">
     <h3 class="section-title">🎙️ Vtuber</h3>
+    <span class="elemento">🔊 Dragón Sónico</span>
     <p class="section-desc">Herramientas de audio para tu stream o tus videos.</p>
   </div>
   <div class="links">
@@ -2954,6 +3050,7 @@
   <!-- 🎥 STREAMING -->
   <div class="section-header" id="cat-streaming">
     <h3 class="section-title">🎥 Streaming</h3>
+    <span class="elemento">🌋 Dragón de Magma</span>
     <p class="section-desc">Donde transmito en vivo, además de Twitch de toda la vida.</p>
   </div>
   <div class="links">
@@ -2986,6 +3083,7 @@
   <!-- ♟️ AJEDREZ -->
   <div class="section-header" id="cat-ajedrez">
     <h3 class="section-title">♟️ Aprender Ajedrez</h3>
+    <span class="elemento">❄️ Dragón de Hielo</span>
     <p class="section-desc">Aprendé ajedrez desde cero: teoría, práctica y desafíos.</p>
   </div>
   <div class="links">
@@ -3010,6 +3108,7 @@
   <!-- 🛠️ HERRAMIENTAS -->
   <div class="section-header" id="cat-herramientas">
     <h3 class="section-title">🛠️ Herramientas</h3>
+    <span class="elemento">⚙️ Dragón de Acero</span>
     <p class="section-desc">Utilidades sueltas del taller del Dragón.</p>
   </div>
   <div class="links">
@@ -3026,6 +3125,7 @@
   <!-- 🛒 MODELOS EN VENTA -->
   <div class="section-header" id="cat-venta">
     <h3 class="section-title">🛒 Modelos en Venta</h3>
+    <span class="elemento">💎 Dragón de Gema</span>
     <p class="section-desc">Mis assets y scripts de Roblox, listos para usar en tu juego.</p>
   </div>
   <div class="links">
@@ -3050,6 +3150,7 @@
   <!-- 📡 MÁS REDES -->
   <div class="section-header" id="cat-redes">
     <h3 class="section-title">📡 Más Redes</h3>
+    <span class="elemento">🩸 Dragón de Sangre</span>
     <p class="section-desc">El resto de los lugares donde ando, por si me buscás ahí.</p>
   </div>
   <div class="links">
@@ -3123,6 +3224,7 @@
   <!-- 🗂️ EXTRAS — sección oculta a pedido; descomentar todo este bloque para volver a mostrarla
   <div class="section-header" id="cat-extras">
     <h3 class="section-title">🗂️ Extras</h3>
+    <span class="elemento">☠️ Dragón de Veneno</span>
     <p class="section-desc">Recursos de stream, herramientas internas y material extra del Dragón.</p>
   </div>
   <div class="links">
@@ -3240,6 +3342,15 @@
 <button id="back-to-top" class="back-to-top" type="button" aria-label="Volver arriba" title="Volver arriba">⬆</button>
 
 <script>
+// Guardar puede fallar en modo privado: la página sigue igual
+function guardarDato(clave, valor) { try { localStorage.setItem(clave, valor); } catch (e) { /* solo dura esta visita */ } }
+function leerDato(clave) { try { return localStorage.getItem(clave); } catch (e) { return null; } }
+function rugir() {
+  const r = new Audio('%F0%9F%92%A5%20Bestias_G%C3%A9nesis_Pattala%20Sound%20Effect.mp3');
+  r.volume = .6;
+  r.play().catch(() => {});
+}
+let hueBrasas = 355; // cambia con la sección (ver pintarElemento)
 localStorage.removeItem('dp_tema'); // el cambio de tema ya no existe: todos ven la versión roja
 
 /* ── 🎄 MODO NAVIDAD — se prende solo del 1 de diciembre al 6 de enero, todos los años ── */
@@ -3283,7 +3394,7 @@ function reset(e) {
   e.speed = Math.random() * 0.7 + 0.15;
   e.drift = (Math.random() - 0.5) * 0.35;
   e.alpha = Math.random() * 0.5 + 0.1;
-  e.hue   = Math.random() * 18 + 348; // rojos
+  e.hue   = (hueBrasas + Math.random() * 22 - 11 + 360) % 360; // color del elemento que estás viendo
   return e;
 }
 
@@ -3738,6 +3849,8 @@ const PISTAS = [
   { nombre: 'Pattala Sound Effect',     archivo: '%F0%9F%92%A5%20Bestias_G%C3%A9nesis_Pattala%20Sound%20Effect.mp3' }
 ];
 
+let despertarMusica = () => Promise.resolve(false); // la reemplaza el reproductor
+const MUSICA_KEY = 'dp_musica'; // 'off' si la persona la apagó: no se insiste
 const bgMusic     = document.getElementById('bg-music');
 const musicBtn    = document.getElementById('music-toggle');
 const prevBtn     = document.getElementById('music-prev');
@@ -3800,7 +3913,38 @@ if (musicBtn && bgMusic && prevBtn && nextBtn && trackNameEl) {
   cargarPista(pistaActual, false); // carga la primera pista sin reproducir (autoplay bloqueado por el navegador)
   actualizarIconoVolumen();
 
+  // 🔊 Arranca la música subiendo el volumen de a poco. Devuelve false si el navegador todavía la bloquea.
+  let subida = null;
+  despertarMusica = () => {
+    if (!bgMusic.paused) return Promise.resolve(true);
+    const meta = bgMusic.volume;
+    const intento = bgMusic.play();
+    if (!intento) return Promise.resolve(false);
+    bgMusic.volume = 0;
+    return intento.then(() => {
+      marcarSonando(true);
+      clearInterval(subida);
+      let v = 0;
+      subida = setInterval(() => {
+        v = Math.min(v + meta / 20, meta);
+        bgMusic.volume = v;
+        if (v >= meta) clearInterval(subida);
+      }, 75);
+      mostrarToastEgg('🎵 Sonando: ' + PISTAS[pistaActual].nombre);
+      return true;
+    }).catch(() => { bgMusic.volume = meta; return false; });
+  };
+  if (volumeEl) volumeEl.addEventListener('pointerdown', () => clearInterval(subida));
+
+  // Al cambiar de pestaña o abrir un enlace la música se pausa, y sigue al volver
+  let pausadaSola = false;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !bgMusic.paused) { pausadaSola = true; bgMusic.pause(); }
+    else if (!document.hidden && pausadaSola) { pausadaSola = false; bgMusic.play().catch(() => marcarSonando(false)); }
+  });
+
   musicBtn.addEventListener('click', () => {
+    guardarDato(MUSICA_KEY, bgMusic.paused ? 'on' : 'off');
     if (bgMusic.paused) {
       const intento = bgMusic.play();
       if (intento !== undefined) {
@@ -4045,17 +4189,53 @@ function marcarIntroTerminada() {
 (function initIntro() {
   const loader = document.getElementById('intro-loader');
   if (!loader) { marcarIntroTerminada(); return; }
+  const quiereMusica = leerDato(MUSICA_KEY) !== 'off';
+
+  // Los navegadores solo dejan sonar después de un toque: si la entrada no lo consiguió,
+  // la música arranca con el primer toque en cualquier parte de la página.
+  function esperarPrimerToque() {
+    const eventos = ['pointerup', 'click', 'keydown'];
+    const alTocar = e => {
+      if (e.target.closest && e.target.closest('.music-player')) return quitar();
+      despertarMusica().then(ok => { if (ok) quitar(); });
+    };
+    const quitar = () => eventos.forEach(ev => document.removeEventListener(ev, alTocar, true));
+    eventos.forEach(ev => document.addEventListener(ev, alTocar, true));
+  }
+
+  const intento = quiereMusica ? despertarMusica() : Promise.resolve(false);
   if (prefersReducedMotion || sessionStorage.getItem('dp_intro_visto')) {
     loader.remove();
     marcarIntroTerminada();
+    intento.then(ok => { if (!ok && quiereMusica) esperarPrimerToque(); });
     return;
   }
-  setTimeout(() => {
+
+  let abierta = false;
+  function abrir() {
+    if (abierta) return;
+    abierta = true;
     loader.classList.add('hide');
     sessionStorage.setItem('dp_intro_visto', '1');
     marcarIntroTerminada();
     setTimeout(() => loader.remove(), 700);
-  }, 1300);
+  }
+  setTimeout(() => intento.then(ok => {
+    if (ok || !quiereMusica) return abrir();
+    // 🚪 Puerta de entrada: el toque despierta al dragón y a la música
+    loader.removeAttribute('aria-hidden');
+    loader.classList.add('esperando');
+    document.getElementById('intro-despertar').focus({ preventScroll: true });
+    loader.addEventListener('click', e => {
+      if (abierta) return;
+      if (e.target.id === 'intro-silencio') { guardarDato(MUSICA_KEY, 'off'); return abrir(); }
+      rugir();
+      despertarMusica().then(sono => { if (!sono) esperarPrimerToque(); });
+      abrir();
+    });
+    // Nadie se queda afuera: si no tocan, se abre sola y la música espera al primer toque
+    setTimeout(() => { if (!abierta) { abrir(); esperarPrimerToque(); } }, 10000);
+  }), 1300);
 })();
 
 /* ── 📊 BARRA DE PROGRESO + ⬆️ VOLVER ARRIBA + 🖼️ PARALLAX DEL BANNER (un solo listener de scroll, con rAF) ── */
@@ -4147,10 +4327,10 @@ function dispersarFragmentosSalida(el) {
 }
 
 const NOVEDADES = [
-  '🐲 Bestias Génesis 15.0.0: la manada ya son doce',
+  '🐲 Bestias Génesis 15.0.0 ya está disponible',
   '🦴 Nuevas en la galería: Origami, Robledal, Orca y Flesh',
   '🎂 Nueva sección: Tarjeta de Cumpleaños',
-  '🎵 Sonando ahora: "Furia de Pattala"',
+  '🥚 Nuevo: criá tu propio dragón acá mismo',
   '🎬 Último video: Construyendo un videojuego 3D desde cero'
 ];
 let novedadActual = 0;
@@ -4247,6 +4427,94 @@ if (!prefersReducedMotion) {
   }
 }
 
+/* ── 🥚 CRIÁ TU DRAGÓN ── */
+(function initCria() {
+  const caja = document.getElementById('cria-dragon');
+  if (!caja) return;
+  const $ = id => document.getElementById(id);
+  const ETAPAS = [
+    { exp: 0,  nombre: 'Huevo de dragón',  bicho: '🥚', talla: 1 },
+    { exp: 6,  nombre: 'Cría recién nacida', bicho: '🦎', talla: 1 },
+    { exp: 20, nombre: 'Dragón joven',     bicho: '🐲', talla: 1.1 },
+    { exp: 45, nombre: 'Dragón adulto',    bicho: '🐉', talla: 1.3 },
+    { exp: 80, nombre: 'Dragón Primordial', bicho: '🐉', talla: 1.55 }
+  ];
+  const FUEGOS_POR_DIA = 5;
+  const hoy = new Date().toLocaleDateString('sv'); // AAAA-MM-DD local
+  let d = { exp: 0, rgb: '255,26,46', vistas: [], enlaces: [], dia: '', fuegos: 0 };
+  try { d = Object.assign(d, JSON.parse(leerDato('dp_cria')) || {}); } catch (e) { /* dato roto: empieza de cero */ }
+  const etapaDe = exp => ETAPAS.filter(e => exp >= e.exp).length - 1;
+
+  function pintar() {
+    const n = etapaDe(d.exp), e = ETAPAS[n], sig = ETAPAS[n + 1];
+    caja.style.setProperty('--filo', d.rgb);
+    $('cria-bicho').textContent = e.bicho;
+    $('cria-bicho').style.fontSize = 4 * e.talla + 'rem';
+    caja.classList.toggle('primordial', !sig);
+    if ($('cria-etapa').textContent !== e.nombre) $('cria-etapa').textContent = e.nombre;
+    $('cria-barra').style.transform = `scaleX(${sig ? (d.exp - e.exp) / (sig.exp - e.exp) : 1})`;
+    $('cria-dato').textContent = sig
+      ? `Le faltan ${sig.exp - d.exp} de energía para ser ${sig.nombre}`
+      : 'Llegó a su forma final. ¡Es leyenda!';
+    const quedan = FUEGOS_POR_DIA - d.fuegos;
+    $('cria-fuego').textContent = quedan > 0 ? `🔥 Dar fuego (${quedan})` : '💤 Mañana más';
+    $('cria-fuego').disabled = quedan <= 0;
+    $('cria-rugir').hidden = n === 0;
+    caja.querySelectorAll('[data-rgb]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rgb === d.rgb));
+  }
+  function sumar(n) {
+    const antes = etapaDe(d.exp);
+    d.exp += n;
+    guardarDato('dp_cria', JSON.stringify(d));
+    pintar();
+    const ahora = etapaDe(d.exp);
+    if (ahora > antes) {
+      llamarada(26);
+      cuandoIntroTermine(() => mostrarToastEgg(ahora === 1 ? '🥚💥 ¡Nació tu dragón!' : `🐉 ¡Tu dragón creció! Ahora es ${ETAPAS[ahora].nombre}`));
+    }
+  }
+  function llamarada(cantidad) {
+    if (prefersReducedMotion) return;
+    const nido = caja.querySelector('.cria__nido');
+    for (let i = 0; i < cantidad; i++) {
+      const c = document.createElement('i');
+      const a = Math.random() * Math.PI * 2, l = 40 + Math.random() * 70;
+      c.style.setProperty('--dx', Math.cos(a) * l + 'px');
+      c.style.setProperty('--dy', Math.sin(a) * l - 30 + 'px');
+      nido.appendChild(c);
+      setTimeout(() => c.remove(), 900);
+    }
+  }
+  function sacudir() {
+    const b = $('cria-bicho');
+    b.classList.remove('sacude'); void b.offsetWidth; b.classList.add('sacude');
+  }
+
+  if (d.dia !== hoy) { d.dia = hoy; d.fuegos = 0; sumar(3); } else pintar();
+
+  $('cria-fuego').addEventListener('click', () => {
+    if (d.fuegos >= FUEGOS_POR_DIA) return;
+    d.fuegos++;
+    sacudir(); llamarada(12); sumar(1);
+  });
+  $('cria-rugir').addEventListener('click', () => { rugir(); sacudir(); llamarada(20); });
+  caja.querySelectorAll('[data-rgb]').forEach(b => b.addEventListener('click', () => {
+    d.rgb = b.dataset.rgb;
+    guardarDato('dp_cria', JSON.stringify(d));
+    pintar(); llamarada(10);
+  }));
+  // Explorar una sección nueva da 2 de energía; abrir un enlace nuevo, 1
+  const vistaObserver = new IntersectionObserver((entries, obs) => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    obs.unobserve(e.target);
+    if (!d.vistas.includes(e.target.id)) { d.vistas.push(e.target.id); sumar(2); }
+  }), { threshold: 1 });
+  document.querySelectorAll('.section-header[id^="cat-"]').forEach(h => vistaObserver.observe(h));
+  document.querySelectorAll('.links a[href^="http"]').forEach(a => a.addEventListener('click', () => {
+    if (!d.enlaces.includes(a.href)) { d.enlaces.push(a.href); sumar(1); }
+  }));
+})();
+
 /* ── 🧭 NAV ACTIVA AL HACER SCROLL (scrollspy; solo mueve el nav, nunca la página) ── */
 const catNavLinks = document.querySelectorAll('.cat-nav a');
 if (catNavLinks.length) {
@@ -4256,6 +4524,15 @@ if (catNavLinks.length) {
   // La categoría activa es la última cuya cabecera ya llegó arriba (o la última de todas al final de la página)
   const navEl = document.querySelector('.cat-nav');
   let activa = null, pendiente = false;
+  // 🐉 La barra, el menú y las brasas toman el color del elemento de la sección
+  function pintarElemento(seccion) {
+    const rgb = getComputedStyle(seccion).getPropertyValue('--filo').trim();
+    navEl.style.setProperty('--seccion', rgb);
+    if (scrollProgressEl) scrollProgressEl.style.setProperty('--seccion', rgb);
+    const [r, g, b] = rgb.split(',').map(n => n / 255);
+    const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+    if (d) hueBrasas = ((max === r ? (g - b) / d : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360;
+  }
   function marcarCategoria() {
     pendiente = false;
     navEl.classList.toggle('pegado', navEl.getBoundingClientRect().top <= 63);
@@ -4265,6 +4542,7 @@ if (catNavLinks.length) {
     for (const s of catSections) { if (s.getBoundingClientRect().top <= limite) seccion = s; }
     if (seccion === activa) return;
     activa = seccion;
+    pintarElemento(seccion);
     catNavLinks.forEach(link => {
       const es = link.getAttribute('href') === '#' + seccion.id;
       link.classList.toggle('active', es);
