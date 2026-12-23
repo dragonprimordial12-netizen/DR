@@ -1915,31 +1915,6 @@
 .genesis-visor__count { min-width:3.6rem;text-align:center;color:#e1b0b4;font:600 .72rem 'Cinzel',serif; }
 
 /* ═══════════════════════════════════════════════════
-   📜 NOVEDADES 15.0.0
-   ═══════════════════════════════════════════════════ */
-.version-card {
-  width:100%;margin:.3rem 0 1.6rem;padding:1.2rem 1.1rem;
-  border:1px solid var(--link-border);border-top:2px solid var(--ember);
-  background:linear-gradient(160deg,var(--glow),rgba(6,3,10,.82) 60%);
-  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
-}
-.version-card__tag { display:block;color:var(--ember);font:600 .6rem 'Cinzel',serif;letter-spacing:.18em; }
-.version-card__title { margin:.3rem 0 .35rem;color:var(--gold);font:900 clamp(1rem,4.4vw,1.3rem)/1.35 'Cinzel Decorative',serif; }
-.version-card__intro { color:#dcc8c9;font:italic .88rem/1.55 'IM Fell English',serif; }
-.version-card__bestias { display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.9rem 0; }
-.version-card__bestia {
-  padding:0;border:1px solid var(--link-border);background:#08070d;color:#e8d3d5;cursor:zoom-in;overflow:hidden;
-  font:600 .62rem/1.35 'Cinzel',serif;transition:border-color .25s,transform .25s;
-}
-.version-card__bestia:hover { border-color:var(--gold);transform:translateY(-2px); }
-.version-card__bestia img { display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover; }
-.version-card__bestia span { display:block;padding:.45rem .25rem; }
-.version-card__lista { list-style:none;display:grid;gap:.45rem;color:#d4c0c2;font:.8rem/1.5 'Cinzel',serif; }
-.version-card__lista a { color:var(--gold);text-underline-offset:3px; }
-.version-card :is(a,button):focus-visible { outline:2px solid var(--gold);outline-offset:-2px; }
-@media(max-width:480px) { .version-card__bestias { grid-template-columns:repeat(2,1fr); } .version-card__bestia img { aspect-ratio:16/9; } }
-
-/* ═══════════════════════════════════════════════════
    🎄 MODO NAVIDAD — destellos de la celebración
    ═══════════════════════════════════════════════════ */
 .navidad-destello {
@@ -1952,7 +1927,6 @@
   70% { opacity:.9; }
   100% { opacity:0;transform:translate(var(--dx),calc(var(--dy) + 45px)) scale(.3); }
 }
-@media(prefers-reduced-motion:reduce) { .version-card__bestia { transition:none; } }
 
 
 /* 💤 Animaciones en pausa fuera de pantalla (la clase la pone el script) */
@@ -1977,7 +1951,7 @@
   }
   .cat-nav.reveal, .section-header.reveal, .mega-divider.reveal, .genesis-avances.reveal { clip-path:none; }
   .reveal.visible, .link-btn.reveal.visible, .qr-card.reveal.visible, .countdown-card.reveal.visible { opacity:1;transform:none; }
-  .link-btn:active, .link-btn.reveal.visible:active, .bday-card:active, .testers-card:active, .version-card__bestia:active,
+  .link-btn:active, .link-btn.reveal.visible:active, .bday-card:active, .testers-card:active,
   .genesis-santuario__btn:active, .genesis-dominio-btn:active, .cat-nav a:active { transform:scale(.97); }
 
   /* Música y tema: se apartan al bajar para no tapar el texto */
@@ -2010,8 +1984,6 @@
   .link-arrow { opacity:.6;color:var(--ember); }
   .bio-footer .quote-author { font-size:.7rem; }
   .bio-footer .quote-source { font-size:.8rem;color:#9c7579; }
-  .version-card__lista { font-size:.86rem; }
-  .version-card__lista a { display:inline-block;padding:.35rem 0; }
   .countdown-label { font-size:.66rem; }
 
   /* Fichas: sin el hueco vacío del medio */
@@ -2083,7 +2055,7 @@
    🔴⚫ ESTILO ROJO — tarjetas rojas con borde negro,
    letras con borde que cambia de color y zarpazos
    ═══════════════════════════════════════════════════ */
-.section-title, .mega-title, .bday-title, .testers-title, .version-card__title,
+.section-title, .mega-title, .bday-title, .testers-title,
 .genesis-avances h4, .genesis-santuario__title, .genesis-gallery__heading h5 {
   background:none;color:#fff0f3;-webkit-text-fill-color:#fff0f3;filter:none;
   -webkit-text-stroke:3px #ff1030;paint-order:stroke fill;letter-spacing:.06em;
@@ -2096,7 +2068,7 @@
   50%     { -webkit-text-stroke-color:#a000ff;text-shadow:0 0 16px rgba(160,0,255,.6); }
   75%     { -webkit-text-stroke-color:#1b6dff;text-shadow:0 0 16px rgba(27,109,255,.55); }
 }
-.link-label, .stat-num, .countdown-title, .qr-label, .version-card__bestia span {
+.link-label, .stat-num, .countdown-title, .qr-label {
   -webkit-text-stroke:3px #000;paint-order:stroke fill;
 }
 .link-label, .link-musica .link-label { color:#ffecee;text-shadow:0 0 14px rgba(255,20,40,.45); }
@@ -2148,7 +2120,7 @@
 .rune-divider { overflow:hidden; }
 @keyframes corriente { from { transform:translateX(-80px); } to { transform:translateX(min(560px,100vw)); } }
 @media(prefers-reduced-motion:reduce) {
-  .section-title, .mega-title, .bday-title, .testers-title, .version-card__title, .genesis-avances h4, .genesis-santuario__title,
+  .section-title, .mega-title, .bday-title, .testers-title, .genesis-avances h4, .genesis-santuario__title,
   .genesis-gallery__heading h5, .link-btn::before, .link-btn .link-icon, .section-header::after { animation:none!important; }
   .rune-divider::after, .zarpazo { display:none; }
 }
@@ -2396,24 +2368,6 @@
       <span class="bday-spark"></span>
     </a>
   </div>
-
-  <!-- 📜 NOVEDADES 15.0.0 — al salir otra versión, cambiá los textos y las cuatro capturas -->
-  <section class="version-card" id="novedades-version" aria-labelledby="novedades-version-titulo">
-    <span class="version-card__tag">BESTIAS GÉNESIS · 15.0.0</span>
-    <h2 class="version-card__title" id="novedades-version-titulo">La manada ya son doce</h2>
-    <p class="version-card__intro">Cuatro criaturas nuevas entran a la galería. Tocá una para verla en grande.</p>
-    <div class="version-card__bestias">
-      <button class="version-card__bestia" type="button" data-visor="origami" aria-label="Ampliar captura: Dragón Origami"><img src="capturas-bestias/capturas-bestias_14.0.0/mini/origami.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>Dragón Origami</span></button>
-      <button class="version-card__bestia" type="button" data-visor="arbol_ancestral" aria-label="Ampliar captura: Titán del Robledal"><img src="capturas-bestias/capturas-bestias_14.0.0/mini/arbol_ancestral.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>Titán del Robledal</span></button>
-      <button class="version-card__bestia" type="button" data-visor="orca" aria-label="Ampliar captura: Orca Abisal"><img src="capturas-bestias/capturas-bestias_14.0.0/mini/orca.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>Orca Abisal</span></button>
-      <button class="version-card__bestia" type="button" data-visor="flesh" aria-label="Ampliar captura: Flesh, el Coloso Óseo"><img src="capturas-bestias/capturas-bestias_14.0.0/mini/flesh.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>Flesh, el Coloso Óseo</span></button>
-    </div>
-    <ul class="version-card__lista">
-      <li>🖼️ <a href="#galeria-bestias">Galería renovada</a>: las doce bestias, con capturas nuevas.</li>
-      <li>ᛟ <a href="#genesis-santuario">Santuario ampliado</a>: ahora responden doce espíritus, y podés coleccionarlos.</li>
-      <li>🎮 <a href="#cat-juegos">Descargá la 15.0.0</a> en la tienda que prefieras.</li>
-    </ul>
-  </section>
 
   <!-- ══════════════════════════════════════════
        🐲 TARJETA DE TESTERS — sección especial
@@ -4619,10 +4573,6 @@ if (avatarWrapTilt && avatarRingTilt && !prefersReducedMotion && hoverFino) {
     boton.setAttribute('aria-label', 'Ampliar captura: ' + slide.querySelector('figcaption').textContent.trim());
     boton.addEventListener('click', () => abrir(i, true));
     slide.appendChild(boton);
-  });
-  document.querySelectorAll('[data-visor]').forEach(boton => {
-    const i = slides.findIndex(s => s.dataset.bestia === boton.dataset.visor);
-    if (i >= 0) boton.addEventListener('click', () => abrir(i, false));
   });
 
   document.getElementById('genesis-visor-prev').addEventListener('click', () => mostrar(actual - 1));
