@@ -25,6 +25,8 @@
 <meta name="p:domain_verify" content="7a40fbdd57bb99731fdc95b65f2ad977"/>
 
 <title>🐲 · 🔥 Dragón Primordial 🔥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@1&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -1432,7 +1434,8 @@
 
   /* 📊 Barra de progreso de scroll */
   .scroll-progress {
-    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+    transform: scaleX(0); transform-origin: 0 50%;
     background: linear-gradient(90deg, var(--fire), var(--gold));
     box-shadow: 0 0 8px var(--glow-soft);
     z-index: 70;
@@ -1975,7 +1978,7 @@
   background:rgba(0,0,0,.38);transition:border-color .25s,transform .25s,box-shadow .25s;
 }
 .genesis-gallery__slide:hover { transform:translateY(-2px);border-color:rgba(255,190,105,.65);box-shadow:0 8px 20px rgba(0,0,0,.24); }
-.genesis-gallery__slide img { display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#08070d; }
+.genesis-gallery__slide img { display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#08070d; }
 .genesis-gallery__slide figcaption { padding:.55rem .65rem;color:#f1d7b1;font:600 .61rem 'Cinzel',serif; }
 .genesis-gallery__hint { margin:.45rem 0 0;color:#9e8b7d;text-align:center;font:italic .65rem 'IM Fell English',serif; }
 @media(max-width:620px) {
@@ -2027,7 +2030,7 @@
   font:600 .62rem/1.35 'Cinzel',serif;transition:border-color .25s,transform .25s;
 }
 .version-card__bestia:hover { border-color:var(--gold);transform:translateY(-2px); }
-.version-card__bestia img { display:block;width:100%;aspect-ratio:4/3;object-fit:cover; }
+.version-card__bestia img { display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover; }
 .version-card__bestia span { display:block;padding:.45rem .25rem; }
 .version-card__lista { list-style:none;display:grid;gap:.45rem;color:#d8c0a2;font:.8rem/1.5 'Cinzel',serif; }
 .version-card__lista a { color:var(--gold);text-underline-offset:3px; }
@@ -2049,6 +2052,103 @@
 }
 @media(prefers-reduced-motion:reduce) { .version-card__bestia { transition:none; } }
 
+
+/* 💤 Animaciones en pausa fuera de pantalla (la clase la pone el script) */
+.fuera, .fuera::before, .fuera::after, .fuera *, .fuera *::before, .fuera *::after { animation-play-state:paused!important; }
+
+/* ═══════════════════════════════════════════════════
+   📱 CELULAR — lectura cómoda, botones a medida del dedo
+   y efectos livianos. Va al final para ganarle al resto.
+   ═══════════════════════════════════════════════════ */
+@media(max-width:768px) {
+  html { -webkit-text-size-adjust:100%; }
+  a, button, summary { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+
+  /* Efectos caros para el teléfono */
+  .fog-layer { filter:none;animation:none; }
+  .tema-switch { backdrop-filter:none;background:rgba(10,6,8,.9); }
+  .link-icon, .section-title { filter:none; }
+  .link-btn { transition:transform .15s ease,background-color .15s ease,border-color .15s ease; }
+  .reveal, .link-btn.reveal, .qr-card.reveal, .countdown-card.reveal {
+    opacity:0;transform:translateY(18px);filter:none;
+    clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+    transition:opacity .4s ease,transform .4s ease;
+  }
+  .cat-nav.reveal, .section-header.reveal, .mega-divider.reveal, .genesis-avances.reveal { clip-path:none; }
+  .reveal.visible, .link-btn.reveal.visible, .qr-card.reveal.visible, .countdown-card.reveal.visible { opacity:1;transform:none; }
+  .link-btn:active, .link-btn.reveal.visible:active, .bday-card:active, .testers-card:active, .version-card__bestia:active,
+  .genesis-santuario__btn:active, .genesis-dominio-btn:active, .cat-nav a:active { transform:scale(.97); }
+
+  /* Música y tema: se apartan al bajar para no tapar el texto */
+  .music-player, .tema-switch { transition:transform .25s ease,opacity .25s ease; }
+  .controles-ocultos :is(.tema-switch,.music-player:not(.open)) { transform:translateY(-70px);opacity:0;pointer-events:none; }
+  .music-handle { width:44px;height:44px; }
+  .tema-switch { min-height:44px;padding:.3rem .7rem; }
+  .back-to-top { left:auto;right:.8rem;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));width:46px;height:46px; }
+
+  /* Menú de categorías siempre a mano */
+  .cat-nav {
+    position:sticky;top:0;z-index:45;width:100vw;margin:.4rem calc(50% - 50vw) .2rem;padding:.5rem 1rem;
+    background:var(--dark);border-bottom:1px solid var(--link-border);
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  }
+  .cat-nav.reveal, .cat-nav.reveal.visible { transform:none;transition:opacity .4s ease,top .25s ease; }
+  html:not(.controles-ocultos) .cat-nav { top:3.9rem; }
+  html:not(.controles-ocultos) .cat-nav.pegado { box-shadow:0 -3rem 0 var(--dark),0 -4rem 0 var(--dark); }
+  .cat-nav a { display:flex;align-items:center;min-height:42px;padding:0 1rem;font-size:.76rem; }
+  .section-header { scroll-margin-top:5rem;margin:2.6rem 0 1.1rem; }
+  .genesis-santuario, .genesis-gallery { scroll-margin-top:5rem; }
+
+  /* Textos: más grandes y con más contraste */
+  .section-title { font-size:1.25rem; }
+  .section-desc { font-size:.95rem; }
+  .stat-label { font-size:.66rem;letter-spacing:.12em;color:#b08a68; }
+  .stats-strip { gap:clamp(.8rem,5vw,1.5rem);flex-wrap:nowrap; }
+  .link-btn { min-height:68px;padding:.9rem 1.2rem; }
+  .link-label { font-size:.84rem;letter-spacing:.07em;line-height:1.35; }
+  .link-sub { font-size:.88rem;line-height:1.35;color:#b8977a; }
+  .link-arrow { opacity:.6;color:var(--ember); }
+  .bio-footer .quote-author { font-size:.7rem; }
+  .bio-footer .quote-source { font-size:.8rem;color:#a98a68; }
+  .version-card__lista { font-size:.86rem; }
+  .version-card__lista a { display:inline-block;padding:.35rem 0; }
+  .countdown-label { font-size:.66rem; }
+
+  /* Fichas: sin el hueco vacío del medio */
+  .genesis-avances__eyebrow, .genesis-archive__count small, .genesis-hero__insignia, .skill-front__meta { font-size:.66rem; }
+  .genesis-avances__hero p, .genesis-avances__item p { font-size:.86rem; }
+  .genesis-avances__name, .genesis-avances__item.flip-card h5 { font-size:.92rem; }
+  .genesis-avances__abilities { font-size:.82rem; }
+  .genesis-avances__note { font-size:.84rem; }
+  .genesis-avances summary { display:flex;align-items:center;min-height:44px;font-size:.8rem; }
+  .genesis-avances summary::before { content:'▸';margin-right:.5rem;transition:transform .2s; }
+  .genesis-avances details[open] summary::before { transform:rotate(90deg); }
+  .genesis-archive__count small { max-width:4.6rem;font-size:.58rem;line-height:1.35; }
+  .genesis-archive__label { font-size:.74rem; }
+  .testers-sub, .bday-sub { font-size:.88rem; }
+  .genesis-archive__label small { font-size:.84rem; }
+  .genesis-avances__item.flip-card .flip-card__inner { min-height:172px;transition:transform .5s cubic-bezier(.4,.2,.2,1),min-height .3s ease; }
+  .genesis-avances__item.flip-card.is-flipped .flip-card__inner { min-height:290px; }
+  .flip-card__btn, .genesis-cinema__open { min-height:42px;padding:0 1rem;font-size:.72rem; }
+  .flip-card__yt-link { padding:.6rem;font-size:.72rem; }
+
+  /* Santuario y galería */
+  .genesis-santuario__intro, .genesis-santuario__descripcion { font-size:.92rem; }
+  .genesis-santuario__eyebrow, .genesis-santuario__afinidad, .genesis-coleccion__cabecera { font-size:.68rem;letter-spacing:.08em; }
+  .genesis-santuario__btn { min-height:46px;font-size:.78rem; }
+  .genesis-santuario__disclaimer, .genesis-gallery__hint { font-size:.78rem; }
+  .genesis-coleccion__reiniciar { min-height:44px;font-size:.74rem; }
+  .genesis-gallery__eyebrow { font-size:.66rem; }
+  .genesis-gallery__heading p { font-size:.88rem; }
+  .genesis-gallery__slide figcaption { font-size:.76rem; }
+  .genesis-gallery__controls button { width:44px;height:44px; }
+}
+@media(max-width:560px) { .genesis-avances__grid { grid-template-columns:1fr; } }
+/* En pantallas táctiles el «hover» se queda pegado después de tocar */
+@media(hover:none) {
+  .link-btn:hover, .link-btn.featured:hover, .genesis-avances__item.flip-card:hover, .genesis-gallery__slide:hover { transform:none; }
+  .link-btn:hover::before { left:-100%; }
+}
 </style>
 </head>
 <body>
@@ -2056,7 +2156,7 @@
 <!-- 🐲 INTRO — el dragón despierta -->
 <div id="intro-loader" class="intro-loader" aria-hidden="true">
   <div class="intro-content">
-    <div class="intro-ring"><img class="intro-icon" src="Icono.jpeg" alt="Dragón Primordial"></div>
+    <div class="intro-ring"><img class="intro-icon" src="Icono.webp" alt="Dragón Primordial"></div>
     <div class="intro-title">DRAGÓN PRIMORDIAL</div>
     <div class="intro-bar"><div class="intro-bar-fill"></div></div>
   </div>
@@ -2128,7 +2228,7 @@
   <div class="avatar-wrap">
     <div class="avatar-ring">
       <div class="avatar-inner">
-        <img src="Icono.jpeg" alt="Dragón Primordial" class="avatar-img">
+        <img src="Icono.webp" alt="Dragón Primordial" class="avatar-img">
       </div>
     </div>
     <div class="avatar-enfado" aria-hidden="true">
@@ -2308,10 +2408,10 @@
     <h2 class="version-card__title" id="novedades-version-titulo">La manada ya son doce</h2>
     <p class="version-card__intro">Cuatro criaturas nuevas entran a la galería. Tocá una para verla en grande.</p>
     <div class="version-card__bestias">
-      <button class="version-card__bestia" type="button" data-visor="origami" aria-label="Ampliar captura: Dragón Origami"><img src="capturas-bestias/capturas-bestias_14.0.0/origami.png" alt="" loading="lazy" decoding="async"><span>Dragón Origami</span></button>
-      <button class="version-card__bestia" type="button" data-visor="arbol_ancestral" aria-label="Ampliar captura: Titán del Robledal"><img src="capturas-bestias/capturas-bestias_14.0.0/arbol_ancestral.png" alt="" loading="lazy" decoding="async"><span>Titán del Robledal</span></button>
-      <button class="version-card__bestia" type="button" data-visor="orca" aria-label="Ampliar captura: Orca Abisal"><img src="capturas-bestias/capturas-bestias_14.0.0/orca.png" alt="" loading="lazy" decoding="async"><span>Orca Abisal</span></button>
-      <button class="version-card__bestia" type="button" data-visor="flesh" aria-label="Ampliar captura: Flesh, el Coloso Óseo"><img src="capturas-bestias/capturas-bestias_14.0.0/flesh.png" alt="" loading="lazy" decoding="async"><span>Flesh, el Coloso Óseo</span></button>
+      <button class="version-card__bestia" type="button" data-visor="origami" aria-label="Ampliar captura: Dragón Origami"><img src="capturas-bestias/capturas-bestias_14.0.0/mini/origami.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>Dragón Origami</span></button>
+      <button class="version-card__bestia" type="button" data-visor="arbol_ancestral" aria-label="Ampliar captura: Titán del Robledal"><img src="capturas-bestias/capturas-bestias_14.0.0/mini/arbol_ancestral.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>Titán del Robledal</span></button>
+      <button class="version-card__bestia" type="button" data-visor="orca" aria-label="Ampliar captura: Orca Abisal"><img src="capturas-bestias/capturas-bestias_14.0.0/mini/orca.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>Orca Abisal</span></button>
+      <button class="version-card__bestia" type="button" data-visor="flesh" aria-label="Ampliar captura: Flesh, el Coloso Óseo"><img src="capturas-bestias/capturas-bestias_14.0.0/mini/flesh.webp" width="640" height="360" alt="" loading="lazy" decoding="async"><span>Flesh, el Coloso Óseo</span></button>
     </div>
     <ul class="version-card__lista">
       <li>🖼️ <a href="#galeria-bestias">Galería renovada</a>: las doce bestias, con capturas nuevas.</li>
@@ -2611,55 +2711,55 @@
         </div>
         <div class="genesis-gallery__viewport" id="genesis-gallery-viewport" tabindex="0" aria-label="Carrusel de trece capturas. Usa las flechas izquierda y derecha para recorrerlo.">
           <figure class="genesis-gallery__slide" data-bestia="lagarto">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/lagarto.png" alt="Lagarto en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/lagarto.webp" width="640" height="360" alt="Lagarto en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🦎 Lagarto</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="abeja">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/abeja.png" alt="Abeja Reina en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/abeja.webp" width="640" height="360" alt="Abeja Reina en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🐝 Abeja Reina</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="dragon">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/dragon.png" alt="Dragón Primordial en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/dragon.webp" width="640" height="360" alt="Dragón Primordial en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🐉 Dragón Primordial</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="escarabajo">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/escarabajo.png" alt="Escarabajo Bombardero en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/escarabajo.webp" width="640" height="360" alt="Escarabajo Bombardero en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🪲 Escarabajo Bombardero</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="pangolin">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/pangolin.png" alt="Pangolín de Obsidiana en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/pangolin.webp" width="640" height="360" alt="Pangolín de Obsidiana en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🦔 Pangolín de Obsidiana</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="lobo_alfa">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/lobo_alfa.png" alt="Lobo Alfa en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/lobo_alfa.webp" width="640" height="360" alt="Lobo Alfa en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🐺 Lobo Alfa</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="ajolote">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/ajolote.png" alt="Leviatán de las Mareas en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/ajolote.webp" width="640" height="360" alt="Leviatán de las Mareas en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🌊 Leviatán de las Mareas</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="trex">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/trex.png" alt="T-Rex Primordial en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/trex.webp" width="640" height="360" alt="T-Rex Primordial en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🦖 T-Rex Primordial</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="origami">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/origami.png" alt="Dragón Origami en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/origami.webp" width="640" height="360" alt="Dragón Origami en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🐉 Dragón Origami</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="arbol_ancestral">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/arbol_ancestral.png" alt="Titán del Robledal en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/arbol_ancestral.webp" width="640" height="360" alt="Titán del Robledal en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🌳 Titán del Robledal</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="orca">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/orca.png" alt="Orca Abisal en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/orca.webp" width="640" height="360" alt="Orca Abisal en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🐋 Orca Abisal</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="flesh">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/flesh.png" alt="Flesh, el Coloso Óseo en Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/flesh.webp" width="640" height="360" alt="Flesh, el Coloso Óseo en Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🦴 Flesh, el Coloso Óseo</figcaption>
           </figure>
           <figure class="genesis-gallery__slide" data-bestia="galeria">
-            <img src="capturas-bestias/capturas-bestias_14.0.0/galeria.png" alt="Las doce bestias de Bestias Génesis" loading="lazy" decoding="async">
+            <img src="capturas-bestias/capturas-bestias_14.0.0/mini/galeria.webp" width="640" height="326" alt="Las doce bestias de Bestias Génesis" loading="lazy" decoding="async">
             <figcaption>🖼️ Galería de Bestias</figcaption>
           </figure>
         </div>
@@ -3261,6 +3361,22 @@ document.documentElement.setAttribute('data-theme', temaActual);
 const NAVIDAD_ACTIVA = true; // ← poné esto en false si no lo querés
 const NAVIDAD = NAVIDAD_ACTIVA && (hoy => hoy.getMonth() === 11 || (hoy.getMonth() === 0 && hoy.getDate() <= 6))(new Date());
 
+/* ── 📱 CELULAR — menos partículas y 30 cuadros por segundo para que el desplazamiento vaya fluido ── */
+const CELULAR = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+// Devuelve cuánto avanzar en este cuadro (1 = un cuadro a 60 Hz), o 0 si toca saltearlo
+function crearRitmo() {
+  const minimo = CELULAR ? 30 : 0;
+  let ultimo = 0;
+  return ahora => {
+    const paso = ahora - ultimo;
+    if (paso < minimo) return 0;
+    ultimo = ahora;
+    return Math.min(paso / 16.67, 3);
+  };
+}
+// En el celular la barra del navegador cambia el alto al desplazar: solo se redimensiona si cambia de verdad
+const cambioDeTamano = (ancho, alto) => window.innerWidth !== ancho || window.innerHeight > alto || !CELULAR;
+
 /* ── EMBER PARTICLES ── */
 const canvas = document.getElementById('bg');
 const ctx    = canvas.getContext('2d');
@@ -3271,9 +3387,9 @@ function resize() {
   H = canvas.height = window.innerHeight;
 }
 resize();
-window.addEventListener('resize', resize);
+window.addEventListener('resize', () => { if (cambioDeTamano(W, H)) resize(); });
 
-const embers = Array.from({length: 60}, () => reset({}));
+const embers = Array.from({length: CELULAR ? 26 : 60}, () => reset({}));
 
 function reset(e) {
   e.x     = Math.random() * (typeof W !== 'undefined' ? W : 400);
@@ -3288,11 +3404,15 @@ function reset(e) {
   return e;
 }
 
-function tick() {
+const ritmoBrasas = crearRitmo();
+function tick(ahora) {
+  requestAnimationFrame(tick);
+  const paso = ritmoBrasas(ahora);
+  if (!paso) return;
   ctx.clearRect(0, 0, W, H);
   embers.forEach(e => {
-    e.y     -= e.speed;
-    e.x     += e.drift;
+    e.y     -= e.speed * paso;
+    e.x     += e.drift * paso;
     e.alpha += (Math.random() - 0.5) * 0.018;
     e.alpha  = Math.max(0.04, Math.min(0.65, e.alpha));
     if (e.y < -10) reset(e);
@@ -3301,9 +3421,8 @@ function tick() {
     ctx.fillStyle = `hsla(${e.hue}, 100%, 62%, ${e.alpha})`;
     ctx.fill();
   });
-  requestAnimationFrame(tick);
 }
-tick();
+requestAnimationFrame(tick);
 
 /* ── RIPPLE on click ── */
 document.querySelectorAll('.link-btn').forEach(btn => {
@@ -3643,7 +3762,7 @@ function resizeRain() {
   RH = rainCanvas.height = window.innerHeight;
 }
 resizeRain();
-window.addEventListener('resize', resizeRain);
+window.addEventListener('resize', () => { if (cambioDeTamano(RW, RH)) resizeRain(); });
 
 function resetGota(g) {
   g.x     = Math.random() * RW;
@@ -3654,7 +3773,7 @@ function resetGota(g) {
   g.alpha = Math.random() * 0.22 + 0.06;
   return g;
 }
-const gotas = LLUVIA_ACTIVA && !NAVIDAD ? Array.from({length: 110}, () => resetGota({})) : [];
+const gotas = LLUVIA_ACTIVA && !NAVIDAD ? Array.from({length: CELULAR ? 45 : 110}, () => resetGota({})) : [];
 
 /* ❄️ NIEVE — usa el mismo canvas que la lluvia */
 function resetCopo(c, alInicio) {
@@ -3667,13 +3786,13 @@ function resetCopo(c, alInicio) {
   return c;
 }
 const nieveQuieta = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const copos = NAVIDAD && !nieveQuieta ? Array.from({length: 90}, () => resetCopo({}, true)) : [];
-function dibujarNieve() {
+const copos = NAVIDAD && !nieveQuieta ? Array.from({length: CELULAR ? 36 : 90}, () => resetCopo({}, true)) : [];
+function dibujarNieve(paso) {
   rainCtx.clearRect(0, 0, RW, RH);
   copos.forEach(c => {
-    c.fase += 0.012;
-    c.x += Math.sin(c.fase) * 0.4;
-    c.y += c.speed;
+    c.fase += 0.012 * paso;
+    c.x += Math.sin(c.fase) * 0.4 * paso;
+    c.y += c.speed * paso;
     if (c.y > RH + 6) resetCopo(c);
     rainCtx.fillStyle = `rgba(235,244,255,${c.alpha})`;
     rainCtx.beginPath();
@@ -3682,15 +3801,19 @@ function dibujarNieve() {
   });
 }
 
-function tickRain() {
+const ritmoLluvia = crearRitmo();
+function tickRain(ahora) {
+  requestAnimationFrame(tickRain);
+  const paso = ritmoLluvia(ahora);
+  if (!paso) return;
   if (NAVIDAD) {
-    dibujarNieve();
+    dibujarNieve(paso);
   } else if (LLUVIA_ACTIVA) {
     rainCtx.clearRect(0, 0, RW, RH);
     rainCtx.lineCap = 'round';
     gotas.forEach(g => {
-      g.x += g.drift;
-      g.y += g.speed;
+      g.x += g.drift * paso;
+      g.y += g.speed * paso;
       if (g.y > RH) resetGota(g);
       rainCtx.strokeStyle = `rgba(190,210,255,${g.alpha})`;
       rainCtx.lineWidth = 1;
@@ -3700,9 +3823,8 @@ function tickRain() {
       rainCtx.stroke();
     });
   }
-  requestAnimationFrame(tickRain);
 }
-tickRain();
+requestAnimationFrame(tickRain);
 
 /* ══════════════════════════════════════════
    ⚡ RELÁMPAGOS
@@ -4091,14 +4213,20 @@ const scrollProgressEl = document.getElementById('scroll-progress');
 const backToTopBtn      = document.getElementById('back-to-top');
 const bannerImgEl       = document.querySelector('.banner-img');
 let scrollTicking = false;
+let scrollAnterior = window.scrollY;
 function actualizarScroll() {
   const scrollTop = window.scrollY || document.documentElement.scrollTop;
   const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
   const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-  if (scrollProgressEl) scrollProgressEl.style.width = pct + '%';
+  if (scrollProgressEl) scrollProgressEl.style.transform = `scaleX(${pct / 100})`;
   if (backToTopBtn) backToTopBtn.classList.toggle('show', scrollTop > 600);
   if (bannerImgEl && !prefersReducedMotion) {
     bannerImgEl.style.setProperty('--parallax-y', Math.min(scrollTop * 0.18, 32) + 'px');
+  }
+  // 📱 Música y tema se esconden al bajar y vuelven al subir (solo tiene efecto en el CSS de celular)
+  if (Math.abs(scrollTop - scrollAnterior) > 6) {
+    document.documentElement.classList.toggle('controles-ocultos', scrollTop > scrollAnterior && scrollTop > 120);
+    scrollAnterior = scrollTop;
   }
   scrollTicking = false;
 }
@@ -4111,7 +4239,7 @@ if (backToTopBtn) backToTopBtn.addEventListener('click', () => window.scrollTo({
 /* ── 👁️ REVELADO AL HACER SCROLL (secciones del bloque ATOMBIO) ── */
 // 🧩 Esquirlas reales que nacen dispersas alrededor de la tarjeta y vuelan convergiendo hasta formarla
 function estallarFragmentos(el) {
-  if (prefersReducedMotion) return;
+  if (prefersReducedMotion || CELULAR) return;
   const rect = el.getBoundingClientRect();
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height / 2;
@@ -4208,7 +4336,7 @@ const revealObserver = new IntersectionObserver((entries, obs) => {
       obs.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+}, CELULAR ? { rootMargin: '0px 0px 80px 0px' } : { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll('.mega-divider, .cat-nav').forEach(el => {
   el.classList.add('reveal');
@@ -4222,11 +4350,17 @@ document.querySelectorAll('.section-header').forEach(header => {
     // 🌊 Cascada: cada botón/tarjeta del bloque aparece con un pequeño retraso respecto al anterior
     Array.from(hermano.children).forEach((item, i) => {
       item.classList.add('reveal');
-      item.style.transitionDelay = (Math.min(i, 6) * 70) + 'ms';
+      item.style.transitionDelay = (CELULAR ? 0 : Math.min(i, 6) * 70) + 'ms';
       revealObserver.observe(item);
     });
   }
 });
+
+/* ── 💤 Las animaciones de lo que no está en pantalla quedan en pausa ── */
+const pausaObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => entry.target.classList.toggle('fuera', !entry.isIntersecting));
+}, { rootMargin: '120px 0px' });
+document.querySelectorAll('.wrapper > *:not(.cat-nav), .links > *, .genesis-santuario').forEach(el => pausaObserver.observe(el));
 
 /* ── 🧭 NAV ACTIVA AL HACER SCROLL (scrollspy; solo mueve el nav, nunca la página) ── */
 const catNavLinks = document.querySelectorAll('.cat-nav a');
@@ -4234,21 +4368,33 @@ if (catNavLinks.length) {
   const catSections = Array.from(catNavLinks)
     .map(a => document.querySelector(a.getAttribute('href')))
     .filter(Boolean);
-  const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const link = document.querySelector(`.cat-nav a[href="#${entry.target.id}"]`);
-      if (!link) return;
-      catNavLinks.forEach(l => l.classList.remove('active'));
-      link.classList.add('active');
+  // La categoría activa es la última cuya cabecera ya llegó arriba (o la última de todas al final de la página)
+  const navEl = document.querySelector('.cat-nav');
+  let activa = null, pendiente = false;
+  function marcarCategoria() {
+    pendiente = false;
+    navEl.classList.toggle('pegado', navEl.getBoundingClientRect().top <= 63);
+    const alFinal = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const limite = alFinal ? Infinity : 160;
+    let seccion = catSections[0];
+    for (const s of catSections) { if (s.getBoundingClientRect().top <= limite) seccion = s; }
+    if (seccion === activa) return;
+    activa = seccion;
+    catNavLinks.forEach(link => {
+      const es = link.getAttribute('href') === '#' + seccion.id;
+      link.classList.toggle('active', es);
+      if (es) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
       const nav = link.closest('.cat-nav');
-      if (nav) {
-        const destino = link.offsetLeft - (nav.clientWidth / 2) + (link.clientWidth / 2);
-        nav.scrollTo({ left: destino, behavior: 'smooth' });
+      if (es && nav) {
+        const destino = nav.scrollLeft + link.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - link.offsetWidth) / 2;
+        nav.scrollTo({ left: destino, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       }
     });
-  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-  catSections.forEach(s => navObserver.observe(s));
+  }
+  window.addEventListener('scroll', () => {
+    if (!pendiente) { pendiente = true; requestAnimationFrame(marcarCategoria); }
+  }, { passive: true });
+  marcarCategoria();
 }
 
 /* ── 🔢 ESTADÍSTICAS QUE CUENTAN AL APARECER ── */
@@ -4446,19 +4592,25 @@ if (avatarWrapTilt && avatarRingTilt && !prefersReducedMotion && hoverFino) {
   const pantalla = visor.querySelector('.genesis-cinema__screen');
   let actual = 0, desdeGaleria = false;
 
+  // La galería usa miniaturas (carpeta mini/); el visor, la versión grande (web/); el enlace, el PNG original.
+  const grande   = src => src.replace('/mini/', '/web/');
+  const completa = src => src.replace('/mini/', '/').replace('.webp', '.png');
+  const precargar = i => { new Image().src = grande(slides[(i + slides.length) % slides.length].querySelector('img').src); };
+
   function mostrar(indice) {
     actual = (indice + slides.length) % slides.length;
     const original = slides[actual].querySelector('img');
-    img.src = original.src;
+    img.src = grande(original.src);
     img.alt = original.alt;
     titulo.textContent = slides[actual].querySelector('figcaption').textContent.trim();
     cuenta.textContent = `${actual + 1} / ${slides.length}`;
-    enlace.href = original.src;
+    enlace.href = completa(original.src);
+    precargar(actual + 1);
   }
   function abrir(indice, galeria) {
     // Si el navegador no soporta <dialog>, se abre la imagen original.
     if (typeof visor.showModal !== 'function') {
-      window.open(slides[indice].querySelector('img').src, '_blank', 'noopener,noreferrer');
+      window.open(completa(slides[indice].querySelector('img').src), '_blank', 'noopener,noreferrer');
       return;
     }
     desdeGaleria = galeria;
