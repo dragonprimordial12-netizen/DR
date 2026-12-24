@@ -2148,6 +2148,31 @@
 .genesis-gallery__indice button[aria-current] { border-color:rgb(var(--bestia));background:rgba(var(--bestia),.45);box-shadow:0 0 12px rgba(var(--bestia),.6);transform:translateY(-3px); }
 .genesis-gallery__indice button:focus-visible { outline:2px solid #fff;outline-offset:2px; }
 @media(prefers-reduced-motion:reduce) { .genesis-gallery, .genesis-gallery__slide, .genesis-gallery__indice button { transition:none; } }
+
+/* 🃏 TARJETAS DE REDES — cada red con su color; el icono va en su propio marco */
+.social-links [href*="tiktok.com"]    { --filo:0,214,222; }
+.social-links [href*="youtube.com"]   { --filo:255,26,46; }
+.social-links [href*="instagram.com"] { --filo:240,40,150; }
+.social-links [href*="discord.gg"]    { --filo:98,110,255; }
+.social-links [href*="//x.com"]       { --filo:176,186,208; }
+.social-links [href*="facebook.com"]  { --filo:24,119,242; }
+.social-links [href*="threads.com"]   { --filo:160,60,255; }
+.link-btn .link-icon { flex:0 0 48px;width:48px;height:48px;min-width:0;background:#000;border:2px solid rgb(var(--filo));
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  box-shadow:inset 0 0 14px rgba(var(--filo),.55); }
+
+/* 🐾 FICHAS DE COMBATE — foto real de la bestia; la altura sale del contenido */
+.genesis-avances__item.flip-card { display:grid;border:2px solid rgba(var(--skill-rgb),.75);box-shadow:inset 0 0 0 4px #000,inset 0 0 40px rgba(var(--skill-rgb),.16); }
+.genesis-avances__item.flip-card .flip-card__inner { display:grid; }
+.genesis-avances__item.flip-card .flip-card__front, .genesis-avances__item.flip-card .flip-card__back { grid-area:1/1;position:relative;inset:auto;min-width:0; }
+.skill-front__foto { position:relative;aspect-ratio:2.3;margin-bottom:.7rem;overflow:hidden;background:#000;border:2px solid rgb(var(--skill-rgb)); }
+.skill-front__foto img { display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.3);transition:transform .6s ease; }
+.skill-front__foto::after { content:'';position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.65)),radial-gradient(ellipse at bottom,rgba(var(--skill-rgb),.35),transparent 65%); }
+.genesis-avances__item.flip-card:hover .skill-front__foto img { transform:scale(1.42); }
+.genesis-avances__item.flip-card .flip-card__front h5 { font-size:1rem; }
+.genesis-avances__item.flip-card .flip-card__front p { margin-bottom:.8rem; }
+.genesis-avances__item.flip-card .flip-card__front .flip-card__btn { align-self:stretch;justify-content:center;text-align:center;min-height:44px;border:2px solid rgb(var(--skill-rgb));background:rgba(var(--skill-rgb),.2);color:#fff; }
+@media(prefers-reduced-motion:reduce) { .skill-front__foto img { transition:none; } }
 </style>
 </head>
 <body>
@@ -2538,18 +2563,18 @@
           <small class="genesis-dominio-control__note">Simulación visual en la página, inspirada en la habilidad de Godot.</small>
         </div>
       </article>
-      <!-- ✦ Aporte original: archivo de combate con cuatro demostraciones -->
+      <!-- ✦ Aporte original: archivo de combate con seis demostraciones -->
       <div class="genesis-archive" aria-label="Archivo de demostraciones">
         <span class="genesis-archive__glyph" aria-hidden="true">✦</span>
-        <span class="genesis-archive__label">ARCHIVO DE COMBATE <small>Cuatro demostraciones y un archivo de la Bestia Origen</small></span>
-        <span class="genesis-archive__count">05 <small>FICHAS · 04 VIDEOS</small></span>
+        <span class="genesis-archive__label">ARCHIVO DE COMBATE <small>Seis bestias en acción, cada una con su video</small></span>
+        <span class="genesis-archive__count">06 <small>FICHAS · 06 VIDEOS</small></span>
       </div>
       <div class="genesis-avances__grid">
         <article class="genesis-avances__item flip-card" data-skill="abeja">
           <div class="flip-card__inner">
             <div class="flip-card__front">
+              <div class="skill-front__foto"><img src="capturas-bestias/capturas-bestias_15.0.0/mini/abeja.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></div>
               <div class="skill-front__meta"><span>PICADA · AGUIJÓN</span><span>#01</span></div>
-              <span class="skill-front__sigil" aria-hidden="true">🐝</span>
               <h5>🐝 Abeja Reina</h5>
               <p>Descenso rápido en picada y un aguijonazo que extiende su abdomen por un instante.</p>
               <button class="flip-card__btn" type="button">🎬 Ver video</button>
@@ -2567,8 +2592,8 @@
         <article class="genesis-avances__item flip-card" data-skill="escarabajo">
           <div class="flip-card__inner">
             <div class="flip-card__front">
+              <div class="skill-front__foto"><img src="capturas-bestias/capturas-bestias_15.0.0/mini/escarabajo.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></div>
               <div class="skill-front__meta"><span>QUITINA · ARMADURA</span><span>#02</span></div>
-              <span class="skill-front__sigil" aria-hidden="true">🪲</span>
               <h5>🪲 Escarabajo Bombardero</h5>
               <p>Cuernos de quitina, placas renovadas y cámaras químicas acompañan su armadura.</p>
               <button class="flip-card__btn" type="button">🎬 Ver video</button>
@@ -2586,8 +2611,8 @@
         <article class="genesis-avances__item flip-card" data-skill="dragon">
           <div class="flip-card__inner">
             <div class="flip-card__front">
+              <div class="skill-front__foto"><img src="capturas-bestias/capturas-bestias_15.0.0/mini/dragon.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></div>
               <div class="skill-front__meta"><span>RAYO ANCESTRAL · ELECTRICIDAD</span><span>#03</span></div>
-              <span class="skill-front__sigil" aria-hidden="true">🐉</span>
               <h5>🐉 Dragón Primordial</h5>
               <p>El Dragón Primordial concentra su poder entre descargas eléctricas antes de liberar su rayo.</p>
               <button class="flip-card__btn" type="button">🎬 Ver video</button>
@@ -2605,8 +2630,8 @@
         <article class="genesis-avances__item flip-card" data-skill="pangolin">
           <div class="flip-card__inner">
             <div class="flip-card__front">
+              <div class="skill-front__foto"><img src="capturas-bestias/capturas-bestias_15.0.0/mini/pangolin.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></div>
               <div class="skill-front__meta"><span>DEFENSA · EMBESTIDA</span><span>#04</span></div>
-              <span class="skill-front__sigil" aria-hidden="true">🦔</span>
               <h5>🦔 Pangolín de Obsidiana</h5>
               <p>Su Rueda de Obsidiana transforma la defensa en una embestida rodante.</p>
               <button class="flip-card__btn" type="button">🎬 Ver video</button>
@@ -2625,8 +2650,8 @@
         <article class="genesis-avances__item flip-card" data-skill="lagarto">
           <div class="flip-card__inner">
             <div class="flip-card__front">
+              <div class="skill-front__foto"><img src="capturas-bestias/capturas-bestias_15.0.0/mini/lagarto.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></div>
               <div class="skill-front__meta"><span>BESTIA ORIGEN · HIELO ANCESTRAL</span><span>#05</span></div>
-              <span class="skill-front__sigil" aria-hidden="true">🦎</span>
               <h5>🦎 Lagarto</h5>
               <p>El punto de partida de Bestias Génesis: rápido, sigiloso y experto en ataques veloces.</p>
               <button class="flip-card__btn" type="button">🎬 Ver video</button>
@@ -2646,8 +2671,8 @@
         <article class="genesis-avances__item flip-card" data-skill="lobo">
           <div class="flip-card__inner">
             <div class="flip-card__front">
+              <div class="skill-front__foto"><img src="capturas-bestias/capturas-bestias_15.0.0/mini/lobo_alfa.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></div>
               <div class="skill-front__meta"><span>JUICIO DEL CIELO ELÉCTRICO · TÉCNICA ESPECIAL</span><span>#06</span></div>
-              <span class="skill-front__sigil" aria-hidden="true">🐺</span>
               <h5>🐺 Lobo Alfa</h5>
               <p>Juicio del Cielo Eléctrico: portales y una gigantesca esfera condenan a los objetivos cercanos.</p>
               <button class="flip-card__btn" type="button">🎬 Ver video</button>
