@@ -59,6 +59,7 @@
   }
   html { scroll-behavior:smooth; }
 
+  html { overflow-x: clip; }
   body {
     min-height: 100vh;
     background: var(--dark);
@@ -67,6 +68,7 @@
     align-items: center;
     font-family: 'Cinzel', serif;
     overflow-x: hidden;
+    overflow-x: clip; /* los adornos que se salen no corren la página de costado */
     cursor: crosshair;
     padding-bottom: 4rem;
   }
@@ -2967,6 +2969,14 @@
       <div class="link-text">
         <span class="link-label">Peticiones de Bestias</span>
         <span class="link-sub">¿Tenés una idea épica de bestia? Envíala y podría entrar al juego.</span>
+      </div>
+      <span class="link-arrow">▶</span>
+    </a>
+    <a class="link-btn" href="https://dragonp-peticionese1-f347a3.gitlab.io/que-bestia-sos.html" target="_blank">
+      <span class="link-icon">🐾</span>
+      <div class="link-text">
+        <span class="link-label">¿Qué bestia sos?</span>
+        <span class="link-sub">Test de 7 preguntas: descubrí cuál de las 14 bestias te toca y bajá tu carta.</span>
       </div>
       <span class="link-arrow">▶</span>
     </a>
