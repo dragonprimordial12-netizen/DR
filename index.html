@@ -2173,6 +2173,15 @@
 .genesis-avances__item.flip-card .flip-card__front p { margin-bottom:.8rem; }
 .genesis-avances__item.flip-card .flip-card__front .flip-card__btn { align-self:stretch;justify-content:center;text-align:center;min-height:44px;border:2px solid rgb(var(--skill-rgb));background:rgba(var(--skill-rgb),.2);color:#fff; }
 @media(prefers-reduced-motion:reduce) { .skill-front__foto img { transition:none; } }
+
+/* 🌌 FONDO VIVO — luz de la bestia elegida detrás de toda la página */
+.luz-bestia { position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;
+  background:radial-gradient(ellipse 95% 48% at 50% 0,rgba(var(--bestia,0,0,0),.3),transparent 72%),radial-gradient(ellipse 95% 48% at 50% 100%,rgba(var(--bestia,0,0,0),.34),transparent 72%); }
+.luz-bestia.encendida { opacity:1; }
+.genesis-gallery__fondo { display:block;visibility:hidden;margin:.6rem auto 0;min-height:44px;padding:.4rem 1rem;border:2px solid rgb(var(--bestia));background:#000;color:#fff;font:600 .72rem/1.3 'Cinzel',serif;cursor:pointer; }
+.genesis-gallery__fondo.visible { visibility:visible; }
+.genesis-gallery__fondo:focus-visible { outline:2px solid #fff;outline-offset:2px; }
+@media(prefers-reduced-motion:reduce) { .luz-bestia { transition:none; } }
 </style>
 </head>
 <body>
@@ -2195,6 +2204,10 @@
 
 <!-- PARTICLE CANVAS (brasas) -->
 <canvas id="bg"></canvas>
+
+<!-- 🌌 LUZ DE LA BESTIA ELEGIDA (ver pintarAmbiente) -->
+<div class="luz-bestia"></div>
+<div class="luz-bestia"></div>
 
 <!-- 🌫️ NIEBLA ATMOSFÉRICA (quitá estos dos div si no la querés) -->
 <div class="fog-layer fog-1"></div>
@@ -2796,7 +2809,8 @@
           </figure>
         </div>
         <div class="genesis-gallery__indice" id="genesis-gallery-indice" role="group" aria-label="Elegir bestia"></div>
-        <p class="genesis-gallery__hint">Deslizá o tocá un icono para elegir. Tocá la captura para verla en grande.</p>
+        <p class="genesis-gallery__hint">Elegí una bestia y toda la página toma su color. Tocá la captura para verla en grande.</p>
+        <button type="button" class="genesis-gallery__fondo" id="genesis-gallery-fondo"></button>
       </section>
 
       <p class="genesis-avances__note">Bestias Génesis 15.0.0 ya está disponible. <a href="#cat-juegos">Elegí tu tienda y jugá</a>.</p>
@@ -3392,7 +3406,39 @@ function rugir() {
   r.volume = .6;
   r.play().catch(() => {});
 }
-let hueBrasas = 355; // cambia con la sección (ver pintarElemento)
+let hueBrasas = 355; // tono de las brasas (lo cambia pintarAmbiente)
+
+/* ── 🌌 FONDO VIVO — brasas, luz de fondo y barra de progreso comparten color.
+   Manda la bestia elegida; si no hay, la que se ve en el carrusel; si no, la sección ── */
+const ambiente = { elegida: null, vista: null, seccion: null };
+let luzActiva = 0, luzColor = null;
+function pintarAmbiente(cambios) {
+  Object.assign(ambiente, cambios);
+  const bestia = ambiente.elegida || ambiente.vista;
+  const rgb = bestia || ambiente.seccion;
+  if (!rgb) return;
+  const [r, g, b] = rgb.split(',').map(n => n / 255);
+  const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+  if (d) hueBrasas = ((max === r ? (g - b) / d : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360;
+  document.getElementById('scroll-progress').style.setProperty('--seccion', rgb);
+  if (bestia === luzColor) return;
+  luzColor = bestia;
+  // Dos capas que se cruzan: solo cambia la opacidad, que en el celular no cuesta casi nada
+  const luces = document.querySelectorAll('.luz-bestia');
+  luces[luzActiva].classList.remove('encendida');
+  if (bestia) {
+    luzActiva = 1 - luzActiva;
+    luces[luzActiva].style.setProperty('--bestia', bestia);
+    luces[luzActiva].classList.add('encendida');
+  }
+  avivarBrasas();
+}
+// Las brasas que ya están en pantalla toman el color nuevo y suben con fuerza un momento
+let impulsoBrasas = 0;
+function avivarBrasas() {
+  embers.forEach(e => { e.hue = (hueBrasas + Math.random() * 22 - 11 + 360) % 360; });
+  if (!prefersReducedMotion) impulsoBrasas = 7;
+}
 localStorage.removeItem('dp_tema'); // el cambio de tema ya no existe: todos ven la versión roja
 
 /* ── 🎄 MODO NAVIDAD — se prende solo del 1 de diciembre al 6 de enero, todos los años ── */
@@ -3446,8 +3492,9 @@ function tick(ahora) {
   const paso = ritmoBrasas(ahora);
   if (!paso) return;
   ctx.clearRect(0, 0, W, H);
+  impulsoBrasas = impulsoBrasas < .05 ? 0 : impulsoBrasas * Math.pow(.96, paso);
   embers.forEach(e => {
-    e.y     -= e.speed * paso;
+    e.y     -= e.speed * paso * (1 + impulsoBrasas);
     e.x     += e.drift * paso;
     e.alpha += (Math.random() - 0.5) * 0.018;
     e.alpha  = Math.max(0.04, Math.min(0.65, e.alpha));
@@ -4574,10 +4621,7 @@ if (catNavLinks.length) {
   function pintarElemento(seccion) {
     const rgb = getComputedStyle(seccion).getPropertyValue('--filo').trim();
     navEl.style.setProperty('--seccion', rgb);
-    if (scrollProgressEl) scrollProgressEl.style.setProperty('--seccion', rgb);
-    const [r, g, b] = rgb.split(',').map(n => n / 255);
-    const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
-    if (d) hueBrasas = ((max === r ? (g - b) / d : max === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360;
+    pintarAmbiente({ seccion: rgb });
   }
   function marcarCategoria() {
     pendiente = false;
@@ -4762,8 +4806,10 @@ if (avatarWrapTilt && avatarRingTilt && !prefersReducedMotion && hoverFino) {
   const indice   = document.getElementById('genesis-gallery-indice');
   const slides   = [...document.querySelectorAll('.genesis-gallery__slide')];
   if (!galeria || !viewport || !indice || !slides.length) return;
+  const botonFondo = document.getElementById('genesis-gallery-fondo');
+  const FONDO_KEY = 'dp_fondo_bestia';
   const PAUSA_AUTO = 4500; // cada cuánto pasa sola, en milisegundos
-  let actual = -1, pendiente = false, destino = null, reloj = null, tocada = prefersReducedMotion;
+  let actual = -1, pendiente = false, destino = null, reloj = null, tocada = prefersReducedMotion, eligio = false, aLaVista = false;
 
   // Un icono por bestia: sale solo del texto de cada captura
   const iconos = slides.map((slide, i) => {
@@ -4774,19 +4820,35 @@ if (avatarWrapTilt && avatarRingTilt && !prefersReducedMotion && hoverFino) {
     b.title = texto.slice(texto.indexOf(' ') + 1);
     b.setAttribute('aria-label', b.title);
     b.style.setProperty('--bestia', slide.style.getPropertyValue('--bestia'));
-    b.addEventListener('click', () => { frenar(); ir(i); });
+    b.addEventListener('click', () => { frenar(); ir(i); fijarFondo(); });
     indice.appendChild(b);
     return b;
   });
 
+  const colorDe  = i => slides[i].style.getPropertyValue('--bestia');
   const centroDe = i => slides[i].offsetLeft + slides[i].offsetWidth / 2 - viewport.clientWidth / 2;
   function activar(i) {
     if (i === actual) return;
     actual = i;
     slides.forEach((s, n) => s.classList.toggle('activa', n === i));
     iconos.forEach((b, n) => { if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    galeria.style.setProperty('--bestia', slides[i].style.getPropertyValue('--bestia'));
+    galeria.style.setProperty('--bestia', colorDe(i));
+    if (eligio) fijarFondo(); else if (aLaVista) pintarAmbiente({ vista: colorDe(i) });
   }
+  // La bestia elegida tiñe toda la página y se recuerda en la próxima visita
+  function fijarFondo() {
+    pintarAmbiente({ elegida: colorDe(actual) });
+    guardarDato(FONDO_KEY, slides[actual].dataset.bestia);
+    botonFondo.textContent = `${iconos[actual].textContent} Quitar el color de ${iconos[actual].title}`;
+    botonFondo.classList.add('visible');
+  }
+  botonFondo.addEventListener('click', () => {
+    eligio = false;
+    pintarAmbiente({ elegida: null, vista: null });
+    guardarDato(FONDO_KEY, '');
+    botonFondo.classList.remove('visible');
+    iconos[actual].focus({ preventScroll: true });
+  });
   function ir(i, suave = true) {
     destino = (i + slides.length) % slides.length;
     activar(destino);
@@ -4805,10 +4867,15 @@ if (avatarWrapTilt && avatarRingTilt && !prefersReducedMotion && hoverFino) {
   }, { passive: true });
 
   // Pasa sola mientras se ve; al primer toque queda en manos de la persona
-  function frenar() { tocada = true; clearInterval(reloj); }
-  ['pointerdown', 'wheel', 'keydown'].forEach(ev => galeria.addEventListener(ev, () => { frenar(); if (ev !== 'keydown') destino = null; }, { passive: true }));
+  function frenar() { tocada = true; eligio = true; clearInterval(reloj); }
+  ['pointerdown', 'wheel', 'keydown'].forEach(ev => galeria.addEventListener(ev, e => {
+    if (e.target === botonFondo) return;
+    frenar(); if (ev !== 'keydown') destino = null;
+  }, { passive: true }));
   new IntersectionObserver(([e]) => {
     clearInterval(reloj);
+    aLaVista = e.isIntersecting;
+    if (!eligio) pintarAmbiente({ vista: aLaVista ? colorDe(actual) : null });
     if (e.isIntersecting && !tocada) reloj = setInterval(() => { if (!document.hidden) ir(actual + 1); }, PAUSA_AUTO);
   }, { threshold: .5 }).observe(viewport);
 
@@ -4818,9 +4885,11 @@ if (avatarWrapTilt && avatarRingTilt && !prefersReducedMotion && hoverFino) {
     if (event.key === 'ArrowRight') { event.preventDefault(); ir(actual + 1); }
     if (event.key === 'ArrowLeft')  { event.preventDefault(); ir(actual - 1); }
   });
-  window.addEventListener('resize', () => ir(actual, false), { passive: true });
+  window.addEventListener('resize', () => viewport.scrollTo({ left: centroDe(actual), behavior: 'auto' }), { passive: true });
   galeria.addEventListener('ir-a-bestia', e => { frenar(); ir(e.detail, false); });
-  activar(0);
+  const guardada = slides.findIndex(s => s.dataset.bestia === leerDato(FONDO_KEY));
+  if (guardada > 0) { ir(guardada, false); } else activar(0);
+  if (guardada >= 0) { tocada = true; fijarFondo(); }
 })();
 
 /* ═══════════════════════════════════════════════════
